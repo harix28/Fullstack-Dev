@@ -37,7 +37,7 @@ export default function GrievanceDetailPage() {
     <div className="space-y-6 max-w-6xl mx-auto">
       <button 
         onClick={() => navigate(ROUTES.GRIEVANCES)}
-        className="flex items-center text-sm text-gray-600 hover:text-[#1a2f8a] transition-colors mb-2"
+        className="flex items-center text-sm text-gray-600 hover:text-[#173B35] transition-colors mb-2"
       >
         <ArrowLeft className="w-4 h-4 mr-1" /> Back to Grievances
       </button>
@@ -45,7 +45,7 @@ export default function GrievanceDetailPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3 mb-2">
-            <h1 className="text-2xl font-bold text-[#0f1740]">{grievance.title}</h1>
+            <h1 className="text-2xl font-bold text-[#142420]">{grievance.title}</h1>
             <Badge variant="outline" className={getStatusColor(grievance.status)}>
               {grievance.status.replace('_', ' ').toUpperCase()}
             </Badge>
@@ -54,7 +54,7 @@ export default function GrievanceDetailPage() {
         </div>
         
         {grievance.status === 'draft' && (
-          <Button onClick={() => {}} className="bg-[#1a2f8a]">
+          <Button onClick={() => {}} className="bg-[#173B35]">
             Continue Editing
           </Button>
         )}
@@ -63,7 +63,7 @@ export default function GrievanceDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           <Card className="p-6">
-            <h2 className="text-lg font-semibold text-[#0f1740] mb-4">Overview</h2>
+            <h2 className="text-lg font-semibold text-[#142420] mb-4">Overview</h2>
             <div className="grid grid-cols-2 gap-4 mb-6">
               <div>
                 <p className="text-sm text-gray-500 mb-1">Department</p>
@@ -94,8 +94,8 @@ export default function GrievanceDetailPage() {
           {grievance.aiDraft && (
             <Card className="p-6">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold text-[#0f1740] flex items-center">
-                  <FileText className="w-5 h-5 mr-2 text-[#1a2f8a]" />
+                <h2 className="text-lg font-semibold text-[#142420] flex items-center">
+                  <FileText className="w-5 h-5 mr-2 text-[#173B35]" />
                   Formal Draft
                 </h2>
                 <Button variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(grievance.aiDraft!)}>
@@ -110,7 +110,7 @@ export default function GrievanceDetailPage() {
 
           {grievance.timeline && grievance.timeline.length > 0 && (
             <Card className="p-6">
-              <h2 className="text-lg font-semibold text-[#0f1740] mb-6">Timeline</h2>
+              <h2 className="text-lg font-semibold text-[#142420] mb-6">Timeline</h2>
               <div className="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent">
                 {grievance.timeline.map((event, index) => (
                   <div key={index} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
@@ -133,7 +133,7 @@ export default function GrievanceDetailPage() {
 
         <div className="space-y-6">
           <Card className="p-6">
-            <h3 className="font-semibold text-[#0f1740] mb-4">Status Information</h3>
+            <h3 className="font-semibold text-[#142420] mb-4">Status Information</h3>
             <div className="space-y-4">
               <div>
                 <p className="text-xs text-gray-500 mb-1">Current Status</p>
@@ -158,13 +158,13 @@ export default function GrievanceDetailPage() {
 
           {grievance.officialPortal && (
             <Card className="p-6 bg-blue-50/50 border-blue-100">
-              <h3 className="font-semibold text-[#1a2f8a] mb-2">Official Portal</h3>
+              <h3 className="font-semibold text-[#173B35] mb-2">Official Portal</h3>
               <p className="text-sm text-gray-600 mb-4">
                 This grievance is managed through the official portal.
               </p>
               <Button 
                 variant="outline" 
-                className="w-full bg-white text-[#1a2f8a] border-[#1a2f8a] hover:bg-blue-50"
+                className="w-full bg-white text-[#173B35] border-[#173B35] hover:bg-blue-50"
                 onClick={() => {
                   const url = typeof grievance.officialPortal === 'string' ? grievance.officialPortal : grievance.officialPortal?.url;
                   if (url) window.open(url, '_blank');
@@ -177,7 +177,7 @@ export default function GrievanceDetailPage() {
 
           {(grievance.documents || grievance.attachments) && (grievance.documents || grievance.attachments).length > 0 && (
             <Card className="p-6">
-              <h3 className="font-semibold text-[#0f1740] mb-4">Attached Documents</h3>
+              <h3 className="font-semibold text-[#142420] mb-4">Attached Documents</h3>
               <ul className="space-y-2">
                 {(grievance.documents || grievance.attachments).map((docId: string) => {
                   const doc = mockDocuments.find(d => d.id === docId);
@@ -188,7 +188,7 @@ export default function GrievanceDetailPage() {
                         <FileText className="w-4 h-4 text-gray-400 mr-2 shrink-0" />
                         <span className="truncate">{doc.name}</span>
                       </div>
-                      <a href="#" className="text-[#1a2f8a] hover:underline text-xs shrink-0">View</a>
+                      <a href="#" className="text-[#173B35] hover:underline text-xs shrink-0">View</a>
                     </li>
                   );
                 })}

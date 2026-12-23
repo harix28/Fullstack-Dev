@@ -38,25 +38,25 @@ export const Pagination = ({ currentPage, totalPages, onPageChange, className, }
     if (totalPages <= 1)
         return null;
     return (<nav className={cn('flex items-center justify-center gap-1', className)} aria-label="Pagination">
-      <button onClick={() => onPageChange(currentPage - 1)} disabled={currentPage === 1} className="p-2 rounded-lg text-[#7D6E63] hover:bg-[#EDEDE9] disabled:opacity-50 disabled:pointer-events-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#59463B]/40" aria-label="Previous page">
+      <button onClick={() => onPageChange(currentPage - 1)} disabled={currentPage === 1} className="p-2 rounded-lg text-[#687872] hover:bg-[#EEF3EF] disabled:opacity-50 disabled:pointer-events-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173B35]/40" aria-label="Previous page">
         <ChevronLeft className="w-5 h-5"/>
       </button>
 
       {getPageNumbers().map((page, index) => {
             if (page === 'ellipsis') {
-                return (<span key={`ellipsis-${index}`} className="px-2 text-[#7D6E63]">
+                return (<span key={`ellipsis-${index}`} className="px-2 text-[#687872]">
               <MoreHorizontal className="w-5 h-5"/>
             </span>);
             }
             const isCurrent = page === currentPage;
-            return (<button key={`page-${page}`} onClick={() => onPageChange(page)} aria-current={isCurrent ? 'page' : undefined} className={cn('min-w-[36px] h-9 px-3 rounded-lg text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#59463B]/40', isCurrent
-                    ? 'bg-[#59463B] text-white'
-                    : 'text-[#7D6E63] hover:bg-[#EDEDE9] hover:text-[#2D231E]')}>
+            return (<button key={`page-${page}`} onClick={() => onPageChange(page)} aria-current={isCurrent ? 'page' : undefined} className={cn('min-w-[36px] h-9 px-3 rounded-lg text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173B35]/40', isCurrent
+                    ? 'bg-[#173B35] text-white'
+                    : 'text-[#687872] hover:bg-[#EEF3EF] hover:text-[#1B2C28]')}>
             {page}
           </button>);
         })}
 
-      <button onClick={() => onPageChange(currentPage + 1)} disabled={currentPage === totalPages} className="p-2 rounded-lg text-[#7D6E63] hover:bg-[#EDEDE9] disabled:opacity-50 disabled:pointer-events-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#59463B]/40" aria-label="Next page">
+      <button onClick={() => onPageChange(currentPage + 1)} disabled={currentPage === totalPages} className="p-2 rounded-lg text-[#687872] hover:bg-[#EEF3EF] disabled:opacity-50 disabled:pointer-events-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173B35]/40" aria-label="Next page">
         <ChevronRight className="w-5 h-5"/>
       </button>
     </nav>);

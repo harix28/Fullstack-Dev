@@ -219,11 +219,11 @@ export default function SchemesPage() {
                 onClick={() => setSelectedQuickPill(pill.id)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#1a2f8a] text-white shadow-sm ring-2 ring-blue-500/20'
+                    ? 'bg-[#173B35] text-white shadow-sm ring-2 ring-blue-500/20'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-white' : 'text-[#1a2f8a] dark:text-teal-400'}`} />
+                <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-white' : 'text-[#173B35] dark:text-teal-400'}`} />
                 <span>{pill.label}</span>
               </button>
             );
@@ -243,7 +243,7 @@ export default function SchemesPage() {
             }}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'all'
-                ? 'bg-blue-50 dark:bg-blue-950/60 text-[#1a2f8a] dark:text-blue-300 border border-blue-200 dark:border-blue-800'
+                ? 'bg-blue-50 dark:bg-blue-950/60 text-[#173B35] dark:text-blue-300 border border-blue-200 dark:border-blue-800'
                 : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
             }`}
           >
@@ -253,7 +253,7 @@ export default function SchemesPage() {
             onClick={() => setActiveTab('recommended')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'recommended'
-                ? 'bg-blue-50 dark:bg-blue-950/60 text-[#1a2f8a] dark:text-blue-300 border border-blue-200 dark:border-blue-800'
+                ? 'bg-blue-50 dark:bg-blue-950/60 text-[#173B35] dark:text-blue-300 border border-blue-200 dark:border-blue-800'
                 : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
             }`}
           >
@@ -263,7 +263,7 @@ export default function SchemesPage() {
             onClick={() => setActiveTab('saved')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'saved'
-                ? 'bg-blue-50 dark:bg-blue-950/60 text-[#1a2f8a] dark:text-blue-300 border border-blue-200 dark:border-blue-800'
+                ? 'bg-blue-50 dark:bg-blue-950/60 text-[#173B35] dark:text-blue-300 border border-blue-200 dark:border-blue-800'
                 : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
             }`}
           >
@@ -300,7 +300,7 @@ export default function SchemesPage() {
             onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
               showAdvancedFilters || selectedMinistry !== 'all' || selectedState !== 'all'
-                ? 'bg-blue-50 dark:bg-slate-800 text-[#1a2f8a] dark:text-blue-300 border-blue-300 dark:border-blue-700'
+                ? 'bg-blue-50 dark:bg-slate-800 text-[#173B35] dark:text-blue-300 border-blue-300 dark:border-blue-700'
                 : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50'
             }`}
           >
@@ -361,14 +361,14 @@ export default function SchemesPage() {
       {/* Showing count indicator */}
       <div className="flex items-center justify-between text-xs text-slate-500 px-1">
         <p>
-          Showing <strong className="text-[#0f1740] dark:text-white">{filteredSchemes.length}</strong> of <strong>{mockSchemes.length}</strong> welfare schemes across India
+          Showing <strong className="text-[#142420] dark:text-white">{filteredSchemes.length}</strong> of <strong>{mockSchemes.length}</strong> welfare schemes across India
           {selectedQuickPill !== 'all' && <span> • Category: <strong>{selectedQuickPill}</strong></span>}
         </p>
 
         {(selectedQuickPill !== 'all' || searchQuery || selectedMinistry !== 'all' || selectedState !== 'all') && (
           <button
             onClick={resetAllFilters}
-            className="text-[#1a2f8a] dark:text-blue-400 font-bold hover:underline cursor-pointer"
+            className="text-[#173B35] dark:text-blue-400 font-bold hover:underline cursor-pointer"
           >
             Clear Filters & Show All {mockSchemes.length} Schemes
           </button>
@@ -384,7 +384,7 @@ export default function SchemesPage() {
           action={
             <Button 
               onClick={resetAllFilters}
-              className="bg-[#1a2f8a] text-white"
+              className="bg-[#173B35] text-white"
             >
               Show All {mockSchemes.length} Schemes
             </Button>
@@ -415,7 +415,7 @@ export default function SchemesPage() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="font-extrabold text-[#0f1740] dark:text-white text-base sm:text-lg mb-2 leading-snug group-hover:text-[#1a2f8a] dark:group-hover:text-blue-400 transition-colors">
+                  <h3 className="font-extrabold text-[#142420] dark:text-white text-base sm:text-lg mb-2 leading-snug group-hover:text-[#173B35] dark:group-hover:text-blue-400 transition-colors">
                     <Link to={`/dashboard/schemes/${scheme.id}`}>
                       {scheme.title}
                     </Link>
@@ -438,7 +438,7 @@ export default function SchemesPage() {
 
                   {/* Tags */}
                   <div className="flex flex-wrap gap-1.5 mb-4">
-                    <span className="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-[#1a2f8a] dark:text-blue-300 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-[#173B35] dark:text-blue-300 text-[10px] font-bold">
                       {scheme.category}
                     </span>
                     <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-semibold">
@@ -483,7 +483,7 @@ export default function SchemesPage() {
 
                     <button
                       onClick={() => runEligibilityCheck(scheme)}
-                      className="px-2.5 py-1.5 text-xs font-bold text-[#1a2f8a] dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 rounded-xl transition-colors cursor-pointer flex items-center gap-1"
+                      className="px-2.5 py-1.5 text-xs font-bold text-[#173B35] dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 rounded-xl transition-colors cursor-pointer flex items-center gap-1"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
                       <span>Check</span>
@@ -518,7 +518,7 @@ export default function SchemesPage() {
 
       {/* ── ASSISTIVE DISCLAIMER NOTICE ── */}
       <div className="p-4 bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 rounded-2xl text-xs text-blue-900 dark:text-blue-200 flex items-start gap-3">
-        <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#1a2f8a] dark:text-blue-400" />
+        <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#173B35] dark:text-blue-400" />
         <p className="leading-relaxed">
           <strong>Citizen Guidance:</strong> GovConnect catalogs verified government welfare schemes directly from the official gazette notices. Eligibility simulations are calculated against your self-declared citizen profile.
         </p>
@@ -536,10 +536,10 @@ export default function SchemesPage() {
             
             <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-teal-50 dark:from-slate-800 dark:to-slate-800 rounded-2xl border border-blue-100 dark:border-slate-700">
               <div className="space-y-1">
-                <span className="text-[10px] font-bold text-[#1a2f8a] dark:text-teal-300 uppercase tracking-wider">
+                <span className="text-[10px] font-bold text-[#173B35] dark:text-teal-300 uppercase tracking-wider">
                   {selectedSchemeForAnalysis.ministry}
                 </span>
-                <h4 className="font-extrabold text-[#0f1740] dark:text-white text-base sm:text-lg">
+                <h4 className="font-extrabold text-[#142420] dark:text-white text-base sm:text-lg">
                   {selectedSchemeForAnalysis.title}
                 </h4>
               </div>
@@ -649,7 +649,7 @@ export default function SchemesPage() {
               <Button 
                 size="sm" 
                 asChild 
-                className="bg-[#1a2f8a] hover:bg-[#0f1740] text-white font-bold text-xs"
+                className="bg-[#173B35] hover:bg-[#12312B] text-white font-bold text-xs"
               >
                 <Link to={`/dashboard/schemes/${selectedSchemeForAnalysis.id}`}>
                   View Step-by-Step Guide & Official Portal →
@@ -673,10 +673,10 @@ export default function SchemesPage() {
               <>
                 <div className="p-3.5 bg-blue-50 dark:bg-slate-800 rounded-xl border border-blue-100 dark:border-slate-700 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-bold text-[#1a2f8a] dark:text-blue-300 uppercase tracking-wider">
+                    <span className="text-[10px] font-bold text-[#173B35] dark:text-blue-300 uppercase tracking-wider">
                       Applying for Welfare Scheme
                     </span>
-                    <h4 className="font-bold text-sm text-[#0f1740] dark:text-white mt-0.5">
+                    <h4 className="font-bold text-sm text-[#142420] dark:text-white mt-0.5">
                       {selectedSchemeForApply.title}
                     </h4>
                     <p className="text-[11px] text-slate-500">{selectedSchemeForApply.ministry}</p>
@@ -695,11 +695,11 @@ export default function SchemesPage() {
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="p-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border">
                       <span className="text-slate-400 block text-[10px]">Beneficiary Name</span>
-                      <p className="font-bold text-[#0f1740] dark:text-white">{user?.name || 'Citizen'}</p>
+                      <p className="font-bold text-[#142420] dark:text-white">{user?.name || 'Citizen'}</p>
                     </div>
                     <div className="p-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border">
                       <span className="text-slate-400 block text-[10px]">Aadhaar Identification</span>
-                      <p className="font-bold text-[#0f1740] dark:text-white">XXXX-XXXX-8912 (Linked)</p>
+                      <p className="font-bold text-[#142420] dark:text-white">XXXX-XXXX-8912 (Linked)</p>
                     </div>
                     <div className="p-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border">
                       <span className="text-slate-400 block text-[10px]">DBT Bank Account IFSC</span>
@@ -707,7 +707,7 @@ export default function SchemesPage() {
                     </div>
                     <div className="p-2.5 bg-slate-50 dark:bg-slate-800/80 rounded-xl border">
                       <span className="text-slate-400 block text-[10px]">Declared Annual Income</span>
-                      <p className="font-bold text-[#0f1740] dark:text-white">₹{(user?.annualIncome || 350000).toLocaleString('en-IN')}</p>
+                      <p className="font-bold text-[#142420] dark:text-white">₹{(user?.annualIncome || 350000).toLocaleString('en-IN')}</p>
                     </div>
                   </div>
                 </div>
@@ -738,7 +738,7 @@ export default function SchemesPage() {
               <div className="py-10 flex flex-col items-center justify-center text-center space-y-4">
                 <div className="w-14 h-14 border-4 border-[#0d9488] border-t-transparent rounded-full animate-spin" />
                 <div>
-                  <h4 className="font-extrabold text-base text-[#0f1740] dark:text-white">
+                  <h4 className="font-extrabold text-base text-[#142420] dark:text-white">
                     Transmitting to Ministry Gateway...
                   </h4>
                   <p className="text-xs text-slate-500 mt-1">
@@ -761,7 +761,7 @@ export default function SchemesPage() {
                     Your preliminary application for <strong>{selectedSchemeForApply.title}</strong> has been received by the nodal ministry.
                   </p>
 
-                  <div className="mt-3 p-3 bg-white dark:bg-slate-900 rounded-xl border border-emerald-200 dark:border-emerald-800 inline-block font-mono text-sm font-bold text-[#1a2f8a] dark:text-blue-300">
+                  <div className="mt-3 p-3 bg-white dark:bg-slate-900 rounded-xl border border-emerald-200 dark:border-emerald-800 inline-block font-mono text-sm font-bold text-[#173B35] dark:text-blue-300">
                     Application Token: #{generatedToken}
                   </div>
                 </div>
@@ -795,7 +795,7 @@ export default function SchemesPage() {
                   <Button 
                     size="sm" 
                     onClick={() => setFastApplyModalOpen(false)}
-                    className="bg-[#1a2f8a] text-white text-xs font-bold"
+                    className="bg-[#173B35] text-white text-xs font-bold"
                   >
                     Done & Return to Schemes
                   </Button>

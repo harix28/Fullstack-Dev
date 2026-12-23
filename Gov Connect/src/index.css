@@ -1,71 +1,78 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap');
 
 @import "tailwindcss";
 
 @theme {
-  /* === Palette Colors (Warm Minimalist Aesthetic) ===
-     Swatch 1: #EDEDE9 (Porcelain linen)
-     Swatch 2: #D6CCC2 (Warm pebble taupe)
-     Swatch 3: #F5EBE0 (Soft almond cream)
-     Swatch 4: #E3D5CA (Warm sand latte)
-     Swatch 5: #D5BDAF (Muted desert clay / blush)
-     Espresso Brand: #59463B (Primary CTA & Brand)
-     Dark Espresso Text: #2D231E (High contrast text & headers)
-  */
-  --color-warm-canvas: #F5EBE0;
+  /* Modern Civic Trust: Deep Forest & Emerald with crisp surfaces and saffron accents */
+  --color-forest-950: #0C1E1B;
+  --color-forest-900: #12312B;
+  --color-forest-800: #173B35;
+  --color-forest-700: #1F4E45;
+  --color-forest-600: #265D52;
+  --color-emerald-700: #235344;
+  --color-emerald-600: #2D6A56;
+  --color-emerald-500: #3D856E;
+  --color-emerald-400: #5AA58D;
+
+  --color-saffron-500: #E4A94F;
+  --color-saffron-600: #D29035;
+  --color-saffron-700: #B57422;
+
+  --color-warm-canvas: #F6F8F6;
   --color-warm-surface: #FFFFFF;
-  --color-warm-porcelain: #EDEDE9;
-  --color-warm-sand: #E3D5CA;
-  --color-warm-taupe: #D6CCC2;
-  --color-warm-clay: #D5BDAF;
-  --color-warm-accent: #A67C65;
-  --color-warm-espresso: #59463B;
-  --color-warm-dark: #2D231E;
+  --color-warm-porcelain: #EEF4F0;
+  --color-warm-sand: #DFE6E1;
+  --color-warm-taupe: #CEDAD2;
+  --color-warm-clay: #E4A94F;
+  --color-warm-accent: #2D6A56;
+  --color-warm-espresso: #173B35;
+  --color-warm-dark: #12312B;
 
-  --color-gov-bg: #F5EBE0;
+  --color-gov-bg: #F6F8F6;
   --color-gov-card: #FFFFFF;
-  --color-gov-border: #D6CCC2;
-  --color-gov-text: #2D231E;
-  --color-gov-muted: #7D6E63;
-  --color-gov-subtle: #A89B91;
+  --color-gov-border: #DFE6E1;
+  --color-gov-text: #142420;
+  --color-gov-muted: #52665E;
+  --color-gov-subtle: #7E938B;
 
-  /* Legacy aliases mapped to warm palette to guarantee 100% theme coverage */
-  --color-navy-50: #FAF7F2;
-  --color-navy-100: #F5EBE0;
-  --color-navy-200: #EDEDE9;
-  --color-navy-300: #E3D5CA;
-  --color-navy-400: #D6CCC2;
-  --color-navy-500: #D5BDAF;
-  --color-navy-600: #A67C65;
-  --color-navy-700: #59463B;
-  --color-navy-800: #43342B;
-  --color-navy-900: #2D231E;
-  --color-navy-950: #1C1512;
+  /* Legacy aliases keep older utility classes aligned with the current palette. */
+  --color-navy-50: #FAFBF9;
+  --color-navy-100: #F3F6F3;
+  --color-navy-200: #EEF4F0;
+  --color-navy-300: #DFE6E1;
+  --color-navy-400: #CEDAD2;
+  --color-navy-500: #AFC7BA;
+  --color-navy-600: #6A9681;
+  --color-navy-700: #2D6A56;
+  --color-navy-800: #235344;
+  --color-navy-900: #173B35;
+  --color-navy-950: #12312B;
 
-  --color-teal-50: #FAF7F2;
-  --color-teal-100: #F5EBE0;
-  --color-teal-200: #EDEDE9;
-  --color-teal-300: #E3D5CA;
-  --color-teal-400: #D5BDAF;
-  --color-teal-500: #B88E77;
-  --color-teal-600: #A67C65;
-  --color-teal-700: #8C644F;
-  --color-teal-800: #59463B;
-  --color-teal-900: #2D231E;
+  --color-teal-50: #FAFBF9;
+  --color-teal-100: #F3F6F3;
+  --color-teal-200: #EEF4F0;
+  --color-teal-300: #DFE6E1;
+  --color-teal-400: #CEDAD2;
+  --color-teal-500: #AFC7BA;
+  --color-teal-600: #6A9681;
+  --color-teal-700: #2D6A56;
+  --color-teal-800: #235344;
+  --color-teal-900: #173B35;
 
   /* === Typography === */
-  --font-sans: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
 
   /* === Border Radius === */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
 
   /* === Shadows === */
-  --shadow-card: 0 1px 3px 0 rgb(45 35 30 / 0.05), 0 1px 2px -1px rgb(45 35 30 / 0.03);
-  --shadow-card-hover: 0 10px 25px -5px rgb(45 35 30 / 0.08), 0 8px 10px -6px rgb(45 35 30 / 0.04);
-  --shadow-modal: 0 25px 50px -12px rgb(45 35 30 / 0.25);
+  --shadow-card: 0 1px 3px 0 rgb(18 49 43 / 0.04), 0 1px 2px -1px rgb(18 49 43 / 0.02);
+  --shadow-card-hover: 0 12px 28px -6px rgb(18 49 43 / 0.09), 0 8px 12px -6px rgb(18 49 43 / 0.03);
+  --shadow-modal: 0 25px 50px -12px rgb(14 36 32 / 0.28);
 }
 
 /* === Base Styles === */
@@ -80,8 +87,8 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: #F5EBE0;
-  color: #2D231E;
+  background-color: #F6F8F6;
+  color: #142420;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -89,9 +96,9 @@ body {
 
 /* === Focus Styles (Accessibility) === */
 :focus-visible {
-  outline: 2px solid #59463B;
+  outline: 2px solid #2D6A56;
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 /* === Scrollbar === */
@@ -100,14 +107,33 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5EBE0;
+  background: #F6F8F6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D6CCC2;
-  border-radius: 3px;
+  background: #CEDAD2;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #A67C65;
+  background: #2D6A56;
+}
+
+/* === Utility Enhancements === */
+.civic-glass {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.civic-card-glow {
+  box-shadow: 0 4px 20px -2px rgba(23, 59, 53, 0.08);
+}
+
+.civic-gradient-forest {
+  background: linear-gradient(135deg, #12312B 0%, #173B35 50%, #1F4E45 100%);
+}
+
+.civic-gradient-emerald {
+  background: linear-gradient(135deg, #173B35 0%, #2D6A56 100%);
 }
 
 /* === Transitions === */
@@ -127,6 +153,28 @@ body {
   -webkit-backdrop-filter: blur(14px);
 }
 
+.top-nav-surface {
+  background: #fff;
+  border-bottom: 1px solid #dfe6e1;
+  transition: background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.top-nav-scrolled {
+  background: rgb(255 255 255 / 78%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border-color: rgb(206 218 210 / 70%);
+  box-shadow: 0 6px 24px rgb(18 49 43 / 10%);
+}
+
+section[id] {
+  scroll-margin-top: 110px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-nav-surface { transition: none; }
+}
+
 .card-glow-warm {
-  box-shadow: 0 4px 20px -2px rgba(89, 70, 59, 0.12);
+  box-shadow: 0 4px 20px -2px rgba(23, 59, 53, 0.12);
 }

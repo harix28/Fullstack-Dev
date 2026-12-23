@@ -188,7 +188,7 @@ export default function JobsPage() {
                 onClick={() => setSelectedPill(pill.id)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#1a2f8a] text-white shadow-sm ring-2 ring-blue-500/20'
+                    ? 'bg-[#173B35] text-white shadow-sm ring-2 ring-blue-500/20'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
@@ -211,7 +211,7 @@ export default function JobsPage() {
             }}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'all'
-                ? 'bg-blue-50 dark:bg-blue-950/60 text-[#1a2f8a] dark:text-blue-300 border border-blue-200 dark:border-blue-800'
+                ? 'bg-blue-50 dark:bg-blue-950/60 text-[#173B35] dark:text-blue-300 border border-blue-200 dark:border-blue-800'
                 : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
             }`}
           >
@@ -221,7 +221,7 @@ export default function JobsPage() {
             onClick={() => setActiveTab('recommended')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'recommended'
-                ? 'bg-blue-50 dark:bg-blue-950/60 text-[#1a2f8a] dark:text-blue-300 border border-blue-200 dark:border-blue-800'
+                ? 'bg-blue-50 dark:bg-blue-950/60 text-[#173B35] dark:text-blue-300 border border-blue-200 dark:border-blue-800'
                 : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
             }`}
           >
@@ -231,7 +231,7 @@ export default function JobsPage() {
             onClick={() => setActiveTab('saved')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'saved'
-                ? 'bg-blue-50 dark:bg-blue-950/60 text-[#1a2f8a] dark:text-blue-300 border border-blue-200 dark:border-blue-800'
+                ? 'bg-blue-50 dark:bg-blue-950/60 text-[#173B35] dark:text-blue-300 border border-blue-200 dark:border-blue-800'
                 : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
             }`}
           >
@@ -267,7 +267,7 @@ export default function JobsPage() {
             onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
               showAdvancedFilters || selectedQualification !== 'all' || selectedLocation !== 'all'
-                ? 'bg-blue-50 dark:bg-slate-800 text-[#1a2f8a] dark:text-blue-300 border-blue-300 dark:border-blue-700'
+                ? 'bg-blue-50 dark:bg-slate-800 text-[#173B35] dark:text-blue-300 border-blue-300 dark:border-blue-700'
                 : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50'
             }`}
           >
@@ -330,14 +330,14 @@ export default function JobsPage() {
       {/* Showing count indicator */}
       <div className="flex items-center justify-between text-xs text-slate-500 px-1">
         <p>
-          Showing <strong className="text-[#0f1740] dark:text-white">{filteredJobs.length}</strong> of <strong>{mockJobs.length}</strong> public sector vacancies across India
+          Showing <strong className="text-[#142420] dark:text-white">{filteredJobs.length}</strong> of <strong>{mockJobs.length}</strong> public sector vacancies across India
           {selectedPill !== 'all' && <span> • Sector: <strong>{selectedPill}</strong></span>}
         </p>
 
         {(selectedPill !== 'all' || searchQuery || selectedQualification !== 'all' || selectedLocation !== 'all') && (
           <button
             onClick={resetAllFilters}
-            className="text-[#1a2f8a] dark:text-blue-400 font-bold hover:underline cursor-pointer"
+            className="text-[#173B35] dark:text-blue-400 font-bold hover:underline cursor-pointer"
           >
             Clear Filters & Show All {mockJobs.length} Vacancies
           </button>
@@ -353,7 +353,7 @@ export default function JobsPage() {
           action={
             <Button 
               onClick={resetAllFilters}
-              className="bg-[#1a2f8a] text-white"
+              className="bg-[#173B35] text-white"
             >
               Show All {mockJobs.length} Vacancies
             </Button>
@@ -380,7 +380,7 @@ export default function JobsPage() {
                     
                     <div className="space-y-1.5 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-lg font-extrabold text-[#0f1740] dark:text-white group-hover:text-[#1a2f8a] dark:group-hover:text-blue-400 transition-colors">
+                        <h3 className="text-lg font-extrabold text-[#142420] dark:text-white group-hover:text-[#173B35] dark:group-hover:text-blue-400 transition-colors">
                           <Link to={`/dashboard/jobs/${job.id}`}>
                             {job.title}
                           </Link>
@@ -401,7 +401,7 @@ export default function JobsPage() {
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800 font-extrabold text-xs">
                           💰 {job.payScale}
                         </span>
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-[#1a2f8a] dark:text-blue-300 border border-blue-200/60 dark:border-blue-800 font-bold text-xs">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-[#173B35] dark:text-blue-300 border border-blue-200/60 dark:border-blue-800 font-bold text-xs">
                           👥 {(typeof job.vacancies === 'number' ? job.vacancies.toLocaleString('en-IN') : job.vacancies) || 'Multiple'} Vacancies
                         </span>
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs">
@@ -426,7 +426,7 @@ export default function JobsPage() {
                   {/* Qualification & Age Tag */}
                   <div className="flex flex-wrap items-center gap-2 text-slate-500">
                     <span className="font-semibold text-slate-700 dark:text-slate-300">Min Qual:</span>
-                    <span className="font-bold text-[#0f1740] dark:text-white bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
+                    <span className="font-bold text-[#142420] dark:text-white bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
                       {job.qualification?.join(' / ') || 'Graduation'}
                     </span>
                     <span className="mx-1">•</span>
@@ -450,16 +450,16 @@ export default function JobsPage() {
 
                     <button
                       onClick={() => openSyllabus(job)}
-                      className="px-3 py-1.5 text-xs font-bold text-[#1a2f8a] dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 rounded-xl transition-colors cursor-pointer flex items-center gap-1.5"
+                      className="px-3 py-1.5 text-xs font-bold text-[#173B35] dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 rounded-xl transition-colors cursor-pointer flex items-center gap-1.5"
                     >
-                      <BookOpen className="w-3.5 h-3.5 text-[#1a2f8a] dark:text-blue-400" />
+                      <BookOpen className="w-3.5 h-3.5 text-[#173B35] dark:text-blue-400" />
                       <span>Quick Syllabus</span>
                     </button>
 
                     <Button 
                       asChild 
                       size="sm" 
-                      className="bg-[#1a2f8a] hover:bg-[#0f1740] text-white text-xs h-8 px-3.5 rounded-xl font-bold"
+                      className="bg-[#173B35] hover:bg-[#12312B] text-white text-xs h-8 px-3.5 rounded-xl font-bold"
                     >
                       <Link to={`/dashboard/jobs/${job.id}`}>
                         Full Details & Apply →
@@ -487,7 +487,7 @@ export default function JobsPage() {
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                 {selectedJobForModal.organization}
               </span>
-              <h4 className="font-bold text-base text-[#0f1740] dark:text-white mt-0.5">
+              <h4 className="font-bold text-base text-[#142420] dark:text-white mt-0.5">
                 {selectedJobForModal.title}
               </h4>
               <p className="text-slate-500 mt-1">
@@ -525,7 +525,7 @@ export default function JobsPage() {
               </h5>
               <div className="flex flex-wrap gap-1.5">
                 {selectedJobForModal.tags?.map((t: string) => (
-                  <span key={t} className="px-2.5 py-1 bg-blue-50 dark:bg-blue-950/50 text-[#1a2f8a] dark:text-blue-300 rounded-lg font-semibold text-[11px]">
+                  <span key={t} className="px-2.5 py-1 bg-blue-50 dark:bg-blue-950/50 text-[#173B35] dark:text-blue-300 rounded-lg font-semibold text-[11px]">
                     ✓ {t}
                   </span>
                 ))}
@@ -536,7 +536,7 @@ export default function JobsPage() {
               <Button variant="outline" size="sm" onClick={() => setSyllabusModalOpen(false)}>
                 Close
               </Button>
-              <Button size="sm" asChild className="bg-[#1a2f8a] text-white font-bold">
+              <Button size="sm" asChild className="bg-[#173B35] text-white font-bold">
                 <Link to={`/dashboard/jobs/${selectedJobForModal.id}`}>
                   Go to Job Application Portal →
                 </Link>

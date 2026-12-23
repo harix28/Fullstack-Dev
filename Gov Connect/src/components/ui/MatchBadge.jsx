@@ -3,7 +3,7 @@ import { Target } from 'lucide-react';
 import { cn } from '@/utils/cn';
 export const MatchBadge = ({ percentage, matchPercentage, className }) => {
     const value = percentage ?? matchPercentage ?? 0;
-    let colorClass = 'bg-[#EDEDE9] text-[#6B5E55]';
+    let colorClass = 'bg-[#EEF3EF] text-[#52665E]';
     if (value >= 80) {
         colorClass = 'bg-green-100 text-green-700';
     }

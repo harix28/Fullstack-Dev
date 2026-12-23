@@ -46,19 +46,19 @@ export default function ContactPage() {
             });
         }, 1000);
     };
-    return (<div className="min-h-screen flex flex-col font-sans bg-[#F5EBE0] transition-colors">
+    return (<div className="min-h-screen flex flex-col font-sans bg-[#F6F8F6] transition-colors">
       <Navbar />
 
       <main className="flex-grow pt-24 pb-20">
         {/* Header */}
         <section className="text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto mb-12">
-          <Badge className="bg-[#59463B]/10 text-[#59463B] border-[#59463B]/20 mb-3">
+          <Badge className="bg-[#173B35]/10 text-[#173B35] border-[#173B35]/20 mb-3">
             Citizen Support & Helpline Center
           </Badge>
-          <h1 className="text-4xl md:text-5xl font-bold text-[#2D231E] mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-[#142420] mb-4">
             We Are Here to Help
           </h1>
-          <p className="text-lg text-[#6B5E55] max-w-2xl mx-auto">
+          <p className="text-lg text-[#52665E] max-w-2xl mx-auto">
             Have questions about GovConnect, need assistance with citizen schemes, or want to report an issue? Reach out to us or consult national emergency helplines.
           </p>
         </section>
@@ -67,11 +67,11 @@ export default function ContactPage() {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-2xl font-bold text-[#2D231E] flex items-center gap-2">
+              <h2 className="text-2xl font-bold text-[#142420] flex items-center gap-2">
                 <Phone className="w-6 h-6 text-red-500"/>
                 National Citizen Emergency Helplines
               </h2>
-              <p className="text-sm text-[#7D6E63]">
+              <p className="text-sm text-[#52665E]">
                 Official Indian government hotlines available toll-free across all states and union territories.
               </p>
             </div>
@@ -90,10 +90,10 @@ export default function ContactPage() {
                     {item.badge}
                   </Badge>
                 </div>
-                <h3 className="font-bold text-[#2D231E] text-base mb-1">
+                <h3 className="font-bold text-[#142420] text-base mb-1">
                   {item.title}
                 </h3>
-                <p className="text-xs text-[#7D6E63]">
+                <p className="text-xs text-[#52665E]">
                   {item.desc}
                 </p>
               </Card>))}
@@ -105,9 +105,9 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Contact Information & Hours */}
             <div className="lg:col-span-5 space-y-6">
-              <Card className="p-6 bg-[#2D231E] text-white">
+              <Card className="p-6 bg-[#12312B] text-white">
                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Shield className="w-6 h-6 text-[#A67C65]"/>
+                  <Shield className="w-6 h-6 text-[#2D6A56]"/>
                   GovConnect Project Desk
                 </h3>
                 <p className="text-[#E3D5CA] text-sm mb-6 leading-relaxed">
@@ -116,34 +116,34 @@ export default function ContactPage() {
 
                 <div className="space-y-4 text-sm">
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-[#A67C65] shrink-0 mt-0.5"/>
+                    <MapPin className="w-5 h-5 text-[#2D6A56] shrink-0 mt-0.5"/>
                     <div>
                       <p className="font-semibold text-white">Innovation Center</p>
-                      <p className="text-[#D6CCC2]">National Capital Region, New Delhi, India 110001</p>
+                      <p className="text-[#DFE6E1]">National Capital Region, New Delhi, India 110001</p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Mail className="w-5 h-5 text-[#A67C65] shrink-0 mt-0.5"/>
+                    <Mail className="w-5 h-5 text-[#2D6A56] shrink-0 mt-0.5"/>
                     <div>
                       <p className="font-semibold text-white">Direct Support Email</p>
-                      <p className="text-[#D6CCC2] font-mono">support@govconnect.gov.in (Prototype Desk)</p>
+                      <p className="text-[#DFE6E1] font-mono">support@govconnect.gov.in (Prototype Desk)</p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Clock className="w-5 h-5 text-[#A67C65] shrink-0 mt-0.5"/>
+                    <Clock className="w-5 h-5 text-[#2D6A56] shrink-0 mt-0.5"/>
                     <div>
                       <p className="font-semibold text-white">Operating Hours</p>
-                      <p className="text-[#D6CCC2]">Monday – Saturday: 09:00 AM – 06:00 PM IST</p>
-                      <p className="text-[#D5BDAF] text-xs mt-0.5">AI Assistance is active 24x7</p>
+                      <p className="text-[#DFE6E1]">Monday – Saturday: 09:00 AM – 06:00 PM IST</p>
+                      <p className="text-white/80 text-xs mt-0.5">AI Assistance is active 24x7</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-xs text-[#D6CCC2]">Have a quick question?</span>
-                  <Link to="/ask-sarkar" className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#A67C65] text-[#2D231E] rounded-md text-xs font-bold hover:bg-[#D5BDAF] transition-colors">
+                  <span className="text-xs text-[#DFE6E1]">Have a quick question?</span>
+                  <Link to="/ask-sarkar" className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#2D6A56] text-[#142420] rounded-md text-xs font-bold hover:bg-[#EEF4F0] transition-colors">
                     <MessageSquare className="w-3.5 h-3.5"/>
                     Ask Sarkar AI
                   </Link>
@@ -152,22 +152,22 @@ export default function ContactPage() {
 
               {/* FAQ preview card */}
               <Card className="p-6">
-                <h4 className="font-bold text-[#2D231E] mb-3 flex items-center gap-2">
-                  <HelpCircle className="w-5 h-5 text-[#59463B]"/>
+                <h4 className="font-bold text-[#142420] mb-3 flex items-center gap-2">
+                  <HelpCircle className="w-5 h-5 text-[#173B35]"/>
                   Frequently Asked Questions
                 </h4>
                 <div className="space-y-3 text-sm">
                   <div>
-                    <p className="font-semibold text-[#2D231E]">Does GovConnect charge any fees?</p>
-                    <p className="text-[#6B5E55] text-xs">No. GovConnect is 100% free and open for every citizen of India.</p>
+                    <p className="font-semibold text-[#142420]">Does GovConnect charge any fees?</p>
+                    <p className="text-[#52665E] text-xs">No. GovConnect is 100% free and open for every citizen of India.</p>
                   </div>
                   <div>
-                    <p className="font-semibold text-[#2D231E]">Is my personal data safe?</p>
-                    <p className="text-[#6B5E55] text-xs">All demo documents and credentials remain strictly local to your browser session.</p>
+                    <p className="font-semibold text-[#142420]">Is my personal data safe?</p>
+                    <p className="text-[#52665E] text-xs">All demo documents and credentials remain strictly local to your browser session.</p>
                   </div>
                   <div>
-                    <p className="font-semibold text-[#2D231E]">Where do I submit my final applications?</p>
-                    <p className="text-[#6B5E55] text-xs">GovConnect prepares your eligibility and drafts. Submissions occur directly on official government portals (CPGRAMS, MyScheme, etc.).</p>
+                    <p className="font-semibold text-[#142420]">Where do I submit my final applications?</p>
+                    <p className="text-[#52665E] text-xs">GovConnect prepares your eligibility and drafts. Submissions occur directly on official government portals (CPGRAMS, MyScheme, etc.).</p>
                   </div>
                 </div>
               </Card>
@@ -176,10 +176,10 @@ export default function ContactPage() {
             {/* Contact Form */}
             <div className="lg:col-span-7">
               <Card className="p-6 md:p-8">
-                <h3 className="text-2xl font-bold text-[#2D231E] mb-2">
+                <h3 className="text-2xl font-bold text-[#142420] mb-2">
                   Send Us a Message
                 </h3>
-                <p className="text-[#6B5E55] text-sm mb-6">
+                <p className="text-[#52665E] text-sm mb-6">
                   Fill out the form below with your feedback, suggestions, or technical assistance request.
                 </p>
 
@@ -195,31 +195,31 @@ export default function ContactPage() {
                   </div>) : (<form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-[#2D231E] mb-1">
+                        <label className="block text-sm font-medium text-[#142420] mb-1">
                           Full Name *
                         </label>
-                        <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="e.g. Hari Sharma" className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6CCC2] bg-white text-[#2D231E] text-sm focus:outline-none focus:ring-2 focus:ring-[#59463B]"/>
+                        <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="e.g. Hari Sharma" className="w-full px-3.5 py-2.5 rounded-lg border border-[#DFE6E1] bg-white text-[#142420] text-sm focus:outline-none focus:ring-2 focus:ring-[#2D6A56]/30 focus:border-[#2D6A56]"/>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-[#2D231E] mb-1">
+                        <label className="block text-sm font-medium text-[#142420] mb-1">
                           Email Address *
                         </label>
-                        <input type="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder="e.g. hari.sharma@example.com" className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6CCC2] bg-white text-[#2D231E] text-sm focus:outline-none focus:ring-2 focus:ring-[#59463B]"/>
+                        <input type="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder="e.g. hari.sharma@example.com" className="w-full px-3.5 py-2.5 rounded-lg border border-[#DFE6E1] bg-white text-[#142420] text-sm focus:outline-none focus:ring-2 focus:ring-[#2D6A56]/30 focus:border-[#2D6A56]"/>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-[#2D231E] mb-1">
+                        <label className="block text-sm font-medium text-[#142420] mb-1">
                           Phone Number (Optional)
                         </label>
-                        <input type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="10-digit mobile number" className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6CCC2] bg-white text-[#2D231E] text-sm focus:outline-none focus:ring-2 focus:ring-[#59463B]"/>
+                        <input type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="10-digit mobile number" className="w-full px-3.5 py-2.5 rounded-lg border border-[#DFE6E1] bg-white text-[#142420] text-sm focus:outline-none focus:ring-2 focus:ring-[#2D6A56]/30 focus:border-[#2D6A56]"/>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-[#2D231E] mb-1">
+                        <label className="block text-sm font-medium text-[#142420] mb-1">
                           Inquiry Category
                         </label>
-                        <select value={formData.category} onChange={(e) => setFormData({ ...formData, category: e.target.value })} className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6CCC2] bg-white text-[#2D231E] text-sm focus:outline-none focus:ring-2 focus:ring-[#59463B]">
+                        <select value={formData.category} onChange={(e) => setFormData({ ...formData, category: e.target.value })} className="w-full px-3.5 py-2.5 rounded-lg border border-[#DFE6E1] bg-white text-[#142420] text-sm focus:outline-none focus:ring-2 focus:ring-[#2D6A56]/30 focus:border-[#2D6A56]">
                           <option value="General Inquiry">General Inquiry</option>
                           <option value="Scheme Recommendation Feedback">Scheme Recommendation Feedback</option>
                           <option value="Grievance Workflow Help">Grievance Workflow Help</option>
@@ -230,21 +230,21 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-[#2D231E] mb-1">
+                      <label className="block text-sm font-medium text-[#142420] mb-1">
                         Subject *
                       </label>
-                      <input type="text" required value={formData.subject} onChange={(e) => setFormData({ ...formData, subject: e.target.value })} placeholder="Brief summary of your message" className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6CCC2] bg-white text-[#2D231E] text-sm focus:outline-none focus:ring-2 focus:ring-[#59463B]"/>
+                      <input type="text" required value={formData.subject} onChange={(e) => setFormData({ ...formData, subject: e.target.value })} placeholder="Brief summary of your message" className="w-full px-3.5 py-2.5 rounded-lg border border-[#DFE6E1] bg-white text-[#142420] text-sm focus:outline-none focus:ring-2 focus:ring-[#2D6A56]/30 focus:border-[#2D6A56]"/>
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-[#2D231E] mb-1">
+                      <label className="block text-sm font-medium text-[#142420] mb-1">
                         Message Details *
                       </label>
-                      <textarea required rows={5} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} placeholder="Describe your question or feedback in detail..." className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6CCC2] bg-white text-[#2D231E] text-sm focus:outline-none focus:ring-2 focus:ring-[#59463B]"/>
+                      <textarea required rows={5} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} placeholder="Describe your question or feedback in detail..." className="w-full px-3.5 py-2.5 rounded-lg border border-[#DFE6E1] bg-white text-[#142420] text-sm focus:outline-none focus:ring-2 focus:ring-[#2D6A56]/30 focus:border-[#2D6A56]"/>
                     </div>
 
                     <div className="pt-2">
-                      <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto bg-[#59463B] hover:bg-[#2D231E] text-white px-8 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2">
+                      <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto bg-[#173B35] hover:bg-[#12312B] text-white px-8 py-3 text-sm font-semibold rounded-lg flex items-center justify-center gap-2">
                         <Send className="w-4 h-4"/>
                         {isSubmitting ? 'Sending Message...' : 'Submit Inquiry'}
                       </Button>

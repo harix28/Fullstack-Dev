@@ -3,7 +3,7 @@ import { Loader2 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  variant?: 'primary' | 'secondary' | 'accent' | 'outline' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
   leftIcon?: ReactNode;
@@ -27,14 +27,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    const baseStyles = 'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a2f8a]/40 disabled:opacity-50 disabled:pointer-events-none';
+    const baseStyles = 'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D6A56]/40 disabled:opacity-50 disabled:pointer-events-none cursor-pointer';
     
     const variants = {
-      primary: 'bg-[#1a2f8a] text-white hover:bg-[#0f1740]',
-      secondary: 'bg-[#0d9488] text-white hover:bg-[#0f766e]',
-      outline: 'border-2 border-[#1a2f8a] text-[#1a2f8a] hover:bg-blue-50',
-      ghost: 'text-[#64748b] hover:bg-gray-100 hover:text-[#1e293b]',
-      danger: 'bg-red-600 text-white hover:bg-red-700',
+      primary: 'bg-[#173B35] text-white hover:bg-[#12312B] shadow-xs hover:shadow-sm active:scale-[0.99]',
+      secondary: 'bg-[#2D6A56] text-white hover:bg-[#235344] shadow-xs active:scale-[0.99]',
+      accent: 'bg-[#E4A94F] text-[#12312B] hover:bg-[#D99A3E] font-semibold shadow-xs active:scale-[0.99]',
+      outline: 'border border-[#DFE6E1] text-[#173B35] bg-white hover:bg-[#F2F6F3] hover:border-[#CEDAD2] shadow-2xs active:scale-[0.99]',
+      ghost: 'text-[#52665E] hover:bg-[#EEF4F0] hover:text-[#173B35]',
+      danger: 'bg-red-600 text-white hover:bg-red-700 shadow-xs active:scale-[0.99]',
     };
 
     const sizes = {

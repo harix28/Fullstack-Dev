@@ -1,4 +1,4 @@
-// Base API configuration - ready for future REST backend
+// Base API configuration
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api/v1';
 export const API_ENDPOINTS = {
     auth: {
@@ -41,7 +41,6 @@ export const API_ENDPOINTS = {
         markAllRead: `${API_BASE_URL}/notifications/read-all`,
     },
 };
-// Future: Replace mock services with real fetch calls using this config
 export const apiConfig = {
     baseUrl: API_BASE_URL,
     headers: {
@@ -50,4 +49,16 @@ export const apiConfig = {
     getAuthHeaders: () => ({
         Authorization: `Bearer ${localStorage.getItem('govconnect_token') || ''}`,
     }),
+};
+
+export const apiRequest = async (url, options = {}) => {
+    const response = await fetch(url, {
+        ...options,
+        headers: { ...apiConfig.headers, ...options.headers },
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        throw new Error(result.error || `Request failed with status ${response.status}`);
+    }
+    return result;
 };

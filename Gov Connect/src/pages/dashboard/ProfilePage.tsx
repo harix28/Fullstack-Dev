@@ -86,7 +86,7 @@ export default function ProfilePage() {
       {/* Top Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-[#0f1740] dark:text-white">
+          <h1 className="text-2xl md:text-3xl font-bold text-[#142420] dark:text-white">
             Citizen Profile Management
           </h1>
           <p className="text-slate-600 dark:text-slate-400 text-sm">
@@ -99,12 +99,12 @@ export default function ProfilePage() {
             <Button variant="outline" size="sm" onClick={() => setIsEditing(false)}>
               Cancel
             </Button>
-            <Button size="sm" onClick={handleSave} className="bg-[#1a2f8a] hover:bg-[#0f1740] text-white gap-1.5">
+            <Button size="sm" onClick={handleSave} className="bg-[#173B35] hover:bg-[#12312B] text-white gap-1.5">
               <Save className="w-4 h-4" /> Save Profile
             </Button>
           </div>
         ) : (
-          <Button onClick={() => setIsEditing(true)} className="bg-[#1a2f8a] hover:bg-[#0f1740] text-white">
+          <Button onClick={() => setIsEditing(true)} className="bg-[#173B35] hover:bg-[#12312B] text-white">
             Edit Profile
           </Button>
         )}
@@ -119,7 +119,7 @@ export default function ProfilePage() {
               {formData.name.slice(0, 2).toUpperCase()}
             </div>
 
-            <h2 className="text-xl font-bold text-[#0f1740] dark:text-white">
+            <h2 className="text-xl font-bold text-[#142420] dark:text-white">
               {formData.name}
             </h2>
             <p className="text-xs text-slate-500 mb-1">{formData.email}</p>

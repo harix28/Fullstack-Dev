@@ -53,7 +53,7 @@ export default function SchemeDetailPage() {
     <div className="space-y-6 max-w-7xl mx-auto font-sans pb-12">
       <Link 
         to={ROUTES.SCHEMES} 
-        className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-[#1a2f8a] transition-colors"
+        className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-[#173B35] transition-colors"
       >
         <ArrowLeft className="w-4 h-4 mr-1" /> Back to Schemes Directory
       </Link>
@@ -65,11 +65,11 @@ export default function SchemeDetailPage() {
           <div>
             <div className="flex items-center gap-2 mb-3">
               <Badge variant="outline">{scheme.ministry}</Badge>
-              <Badge className="bg-blue-50 text-[#1a2f8a] border-blue-200">{scheme.category || 'Welfare'}</Badge>
+              <Badge className="bg-blue-50 text-[#173B35] border-blue-200">{scheme.category || 'Welfare'}</Badge>
               {scheme.state && <Badge variant="outline">{scheme.state}</Badge>}
             </div>
             
-            <h1 className="text-2xl md:text-3xl font-extrabold text-[#0f1740] dark:text-white mb-3">
+            <h1 className="text-2xl md:text-3xl font-extrabold text-[#142420] dark:text-white mb-3">
               {scheme.title}
             </h1>
             <p className="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
@@ -93,7 +93,7 @@ export default function SchemeDetailPage() {
 
           {/* Key Benefits */}
           <section>
-            <h2 className="text-xl font-bold text-[#0f1740] dark:text-white mb-3">
+            <h2 className="text-xl font-bold text-[#142420] dark:text-white mb-3">
               Benefits Provided
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -108,14 +108,14 @@ export default function SchemeDetailPage() {
 
           {/* Eligibility Criteria Evaluated for Profile */}
           <section>
-            <h2 className="text-xl font-bold text-[#0f1740] dark:text-white mb-3">
+            <h2 className="text-xl font-bold text-[#142420] dark:text-white mb-3">
               Who is Eligible?
             </h2>
             <Card className="p-5 space-y-4">
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-[#0f1740] dark:text-white text-sm">Age Requirement</p>
+                  <p className="font-semibold text-[#142420] dark:text-white text-sm">Age Requirement</p>
                   <p className="text-xs text-slate-500">Applicable for Indian citizens aged 18–35 years. (Your age: {user?.age || 23} yrs ✓)</p>
                 </div>
               </div>
@@ -123,7 +123,7 @@ export default function SchemeDetailPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-[#0f1740] dark:text-white text-sm">Target Groups</p>
+                  <p className="font-semibold text-[#142420] dark:text-white text-sm">Target Groups</p>
                   <p className="text-xs text-slate-500">Students, young entrepreneurs, micro-enterprises, and skill program participants.</p>
                 </div>
               </div>
@@ -131,7 +131,7 @@ export default function SchemeDetailPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-[#0f1740] dark:text-white text-sm">Geographical Scope</p>
+                  <p className="font-semibold text-[#142420] dark:text-white text-sm">Geographical Scope</p>
                   <p className="text-xs text-slate-500">All States and Union Territories across India.</p>
                 </div>
               </div>
@@ -140,32 +140,32 @@ export default function SchemeDetailPage() {
 
           {/* Required Documents Checklist */}
           <section>
-            <h2 className="text-xl font-bold text-[#0f1740] dark:text-white mb-3">
+            <h2 className="text-xl font-bold text-[#142420] dark:text-white mb-3">
               Required Documents
             </h2>
             <Card className="p-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <div className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-800 rounded-lg">
                   <span className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-[#1a2f8a]" /> Aadhaar Card
+                    <FileText className="w-4 h-4 text-[#173B35]" /> Aadhaar Card
                   </span>
                   <span className="text-xs text-green-600 font-semibold">Ready in Vault</span>
                 </div>
                 <div className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-800 rounded-lg">
                   <span className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-[#1a2f8a]" /> PAN Card
+                    <FileText className="w-4 h-4 text-[#173B35]" /> PAN Card
                   </span>
                   <span className="text-xs text-green-600 font-semibold">Ready in Vault</span>
                 </div>
                 <div className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-800 rounded-lg">
                   <span className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-[#1a2f8a]" /> Bank Account Passbook
+                    <FileText className="w-4 h-4 text-[#173B35]" /> Bank Account Passbook
                   </span>
                   <span className="text-xs text-green-600 font-semibold">Ready in Vault</span>
                 </div>
                 <div className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-800 rounded-lg">
                   <span className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-[#1a2f8a]" /> Domicile / Residence Proof
+                    <FileText className="w-4 h-4 text-[#173B35]" /> Domicile / Residence Proof
                   </span>
                   <span className="text-xs text-slate-500">Optional</span>
                 </div>
@@ -175,7 +175,7 @@ export default function SchemeDetailPage() {
 
           {/* Step-by-Step Application Process */}
           <section>
-            <h2 className="text-xl font-bold text-[#0f1740] dark:text-white mb-3">
+            <h2 className="text-xl font-bold text-[#142420] dark:text-white mb-3">
               Application Steps
             </h2>
             <div className="space-y-3">
@@ -186,11 +186,11 @@ export default function SchemeDetailPage() {
                 { step: '4', title: 'Fill & Submit Application', desc: 'Upload documents and submit. Save the reference/acknowledgment number for tracking.' },
               ].map((s) => (
                 <div key={s.step} className="flex items-start gap-3.5 p-3.5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-                  <div className="w-7 h-7 rounded-full bg-[#1a2f8a] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                  <div className="w-7 h-7 rounded-full bg-[#173B35] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                     {s.step}
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#0f1740] dark:text-white">{s.title}</h4>
+                    <h4 className="font-bold text-sm text-[#142420] dark:text-white">{s.title}</h4>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{s.desc}</p>
                   </div>
                 </div>
@@ -200,13 +200,13 @@ export default function SchemeDetailPage() {
 
           {/* Frequently Asked Questions */}
           <section>
-            <h2 className="text-xl font-bold text-[#0f1740] dark:text-white mb-3 flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-[#1a2f8a]" />
+            <h2 className="text-xl font-bold text-[#142420] dark:text-white mb-3 flex items-center gap-2">
+              <HelpCircle className="w-5 h-5 text-[#173B35]" />
               Frequently Asked Questions
             </h2>
             <div className="space-y-3">
               <Card className="p-4">
-                <h4 className="font-bold text-sm text-[#0f1740] dark:text-white mb-1">
+                <h4 className="font-bold text-sm text-[#142420] dark:text-white mb-1">
                   Does GovConnect charge any application fee?
                 </h4>
                 <p className="text-xs text-slate-500">
@@ -214,7 +214,7 @@ export default function SchemeDetailPage() {
                 </p>
               </Card>
               <Card className="p-4">
-                <h4 className="font-bold text-sm text-[#0f1740] dark:text-white mb-1">
+                <h4 className="font-bold text-sm text-[#142420] dark:text-white mb-1">
                   Can I track the disbursement through GovConnect?
                 </h4>
                 <p className="text-xs text-slate-500">
@@ -252,7 +252,7 @@ export default function SchemeDetailPage() {
               <Badge className="bg-teal-50 text-teal-800 border-teal-200 text-[10px] mb-2">
                 External Official Submission
               </Badge>
-              <h3 className="font-bold text-[#0f1740] dark:text-white text-base">
+              <h3 className="font-bold text-[#142420] dark:text-white text-base">
                 Apply on Official Portal
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -274,7 +274,7 @@ export default function SchemeDetailPage() {
               <Calendar className="w-8 h-8 text-amber-500 shrink-0" />
               <div>
                 <p className="text-xs text-slate-500">Application Deadline</p>
-                <p className="font-bold text-[#0f1740] dark:text-white text-sm">
+                <p className="font-bold text-[#142420] dark:text-white text-sm">
                   {new Date(scheme.deadline).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}
                 </p>
               </div>
@@ -283,8 +283,8 @@ export default function SchemeDetailPage() {
 
           {/* Official Helpline */}
           <Card className="p-5 text-xs text-slate-600 dark:text-slate-300 space-y-2">
-            <h4 className="font-bold text-[#0f1740] dark:text-white flex items-center gap-1.5">
-              <Shield className="w-4 h-4 text-[#1a2f8a]" /> Need Assistance?
+            <h4 className="font-bold text-[#142420] dark:text-white flex items-center gap-1.5">
+              <Shield className="w-4 h-4 text-[#173B35]" /> Need Assistance?
             </h4>
             <p>National Citizen Toll-Free Desk: <strong className="font-mono text-slate-800 dark:text-slate-100">1800-11-0001</strong></p>
             <p>Ask Sarkar AI is also available 24x7 to clarify scheme terms.</p>

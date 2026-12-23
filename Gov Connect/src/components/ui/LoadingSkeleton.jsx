@@ -1,13 +1,13 @@
 import React from 'react';
 import { cn } from '@/utils/cn';
 export const Skeleton = ({ className, width, height }) => {
-    return (<div className={cn('animate-pulse bg-[#E3D5CA] rounded', className)} style={{ width, height }}/>);
+    return (<div className={cn('animate-pulse bg-[#DFE6E1] rounded', className)} style={{ width, height }}/>);
 };
 export const SkeletonText = ({ className, width = '100%', height = '1rem' }) => {
     return <Skeleton className={className} width={width} height={height}/>;
 };
 export const SkeletonCard = ({ className }) => {
-    return (<div className={cn('bg-white p-6 rounded-xl border border-[#D6CCC2] shadow-sm', className)}>
+    return (<div className={cn('bg-white p-6 rounded-xl border border-[#DFE6E1] shadow-sm', className)}>
       <SkeletonText width="60%" height="1.5rem" className="mb-4"/>
       <SkeletonText width="100%" className="mb-2"/>
       <SkeletonText width="80%" className="mb-6"/>

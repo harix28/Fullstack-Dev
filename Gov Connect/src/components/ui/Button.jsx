@@ -2,13 +2,14 @@ import React from 'react';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 export const Button = React.forwardRef(({ className, variant = 'primary', size = 'md', isLoading = false, leftIcon, rightIcon, children, disabled, asChild = false, ...props }, ref) => {
-    const baseStyles = 'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#59463B]/40 disabled:opacity-50 disabled:pointer-events-none';
+    const baseStyles = 'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D6A56]/40 disabled:opacity-50 disabled:pointer-events-none cursor-pointer';
     const variants = {
-        primary: 'bg-[#59463B] text-white hover:bg-[#2D231E]',
-        secondary: 'bg-[#A67C65] text-white hover:bg-[#8C644F]',
-        outline: 'border-2 border-[#59463B] text-[#59463B] hover:bg-[#FAF7F2]',
-        ghost: 'text-[#7D6E63] hover:bg-[#EDEDE9] hover:text-[#2D231E]',
-        danger: 'bg-red-600 text-white hover:bg-red-700',
+        primary: 'bg-[#173B35] text-white hover:bg-[#12312B] shadow-xs hover:shadow-sm active:scale-[0.99]',
+        secondary: 'bg-[#2D6A56] text-white hover:bg-[#235344] shadow-xs active:scale-[0.99]',
+        accent: 'bg-[#E4A94F] text-[#12312B] hover:bg-[#D99A3E] font-semibold shadow-xs active:scale-[0.99]',
+        outline: 'border border-[#DFE6E1] text-[#173B35] bg-white hover:bg-[#F2F6F3] hover:border-[#CEDAD2] shadow-2xs active:scale-[0.99]',
+        ghost: 'text-[#52665E] hover:bg-[#EEF4F0] hover:text-[#173B35]',
+        danger: 'bg-red-600 text-white hover:bg-red-700 shadow-xs active:scale-[0.99]',
     };
     const sizes = {
         sm: 'px-3 py-1.5 text-sm',

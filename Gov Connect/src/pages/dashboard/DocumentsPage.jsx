@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { FolderPlus, FileText, Download, Trash2, Eye, UploadCloud, Star, Search, ArrowUpDown, CheckCircle2, ShieldCheck, Clock, RefreshCw, Sparkles, Check } from 'lucide-react';
+import { FolderPlus, FileText, Download, Trash2, Eye, UploadCloud, Star, Search, ArrowUpDown, CheckCircle2, ShieldCheck, Clock, Sparkles, Check } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { Button, Card, Badge, Modal, EmptyState } from '@/components/ui';
 import { useToast } from '@/components/ui/Toast';
@@ -23,7 +23,6 @@ export default function DocumentsPage() {
     const [searchQuery, setSearchQuery] = useState('');
     const [sortBy, setSortBy] = useState('date');
     const [onlyStarred, setOnlyStarred] = useState(false);
-    const [isSyncingDigilocker, setIsSyncingDigilocker] = useState(false);
     // Modals
     const [uploadModalOpen, setUploadModalOpen] = useState(false);
     const [previewModalOpen, setPreviewModalOpen] = useState(false);
@@ -54,23 +53,6 @@ export default function DocumentsPage() {
             return ((b.fileSize || 0) - (a.fileSize || 0));
         return new Date(b.uploadDate).getTime() - new Date(a.uploadDate).getTime();
     });
-    // Simulated 1-Click DigiLocker Sync
-    const handleDigiLockerSync = () => {
-        setIsSyncingDigilocker(true);
-        showToast({
-            title: 'Connecting to DigiLocker',
-            description: 'Contacting National e-Governance Division (NeGD) Gateway...',
-            variant: 'info'
-        });
-        setTimeout(() => {
-            setIsSyncingDigilocker(false);
-            showToast({
-                title: 'DigiLocker Sync Complete! ✅',
-                description: 'All 4 government-issued credentials verified with SHA-256 digital signatures.',
-                variant: 'success'
-            });
-        }, 1500);
-    };
     const handleUploadSubmit = () => {
         if (!uploadName.trim() && !selectedFile)
             return;
@@ -152,88 +134,45 @@ export default function DocumentsPage() {
             variant: 'success'
         });
     };
-    return (<div className="space-y-6 max-w-7xl mx-auto font-sans pb-10">
+    return (<div className="space-y-6 w-full font-sans pb-10">
       
-      {/* ── BEAST MODE: VAULT COMMAND BANNER ── */}
-      <div className="bg-[#59463B] rounded-2xl p-6 sm:p-7 text-white shadow-xl relative overflow-hidden">
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#D5BDAF]/20 text-[#E3D5CA] border border-[#D5BDAF]/30">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#D5BDAF]"/>
-                Zero-Knowledge Encrypted Vault
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/10 text-white/90">
-                DigiLocker Compliant
-              </span>
-            </div>
-
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-              Digital Document Vault
-            </h1>
-
-            <p className="text-[#E3D5CA] text-sm leading-relaxed">
-              Store, verify, and auto-populate your government credentials across scheme registrations and public recruitment forms with 1-click.
-            </p>
-
-            {/* Vault Readiness Progress Bar */}
-            <div className="bg-white/10 backdrop-blur-xs p-3.5 rounded-xl border border-white/15 max-w-md space-y-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-white flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#D5BDAF]"/> Vault Application Readiness
-                </span>
-                <span className="font-extrabold text-[#D5BDAF]">80% Ready (4/5)</span>
-              </div>
-              <div className="w-full bg-white/20 h-2 rounded-full overflow-hidden">
-                <div className="bg-[#D5BDAF] h-full rounded-full transition-all duration-300" style={{ width: '80%' }}/>
-              </div>
-              <p className="text-[11px] text-[#D6CCC2]">
-                Aadhaar, Degree Marksheet, Income Proof, and Bank IFSC verified.
-              </p>
-            </div>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="relative z-10 shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3">
-            <Button onClick={() => setUploadModalOpen(true)} className="bg-[#A67C65] hover:bg-[#A67C65] text-white font-extrabold px-5 py-3 rounded-xl shadow-lg gap-2 text-sm cursor-pointer">
-              <FolderPlus className="w-4 h-4"/>
-              Upload New Document
-            </Button>
-            
-            <button onClick={handleDigiLockerSync} disabled={isSyncingDigilocker} className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/20 transition-all cursor-pointer">
-              <RefreshCw className={cn("w-3.5 h-3.5 text-[#D5BDAF]", isSyncingDigilocker && "animate-spin")}/>
-              <span>{isSyncingDigilocker ? 'Syncing NeGD...' : '⚡ 1-Click DigiLocker Sync'}</span>
-            </button>
-          </div>
+      <header className="flex items-start gap-4 rounded-2xl border border-[#DFE6E1] bg-white px-5 py-5 sm:px-7 sm:py-6 shadow-sm">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F1EC] text-[#173B35]">
+          <FileText className="h-6 w-6" />
         </div>
-
-        {/* Ambient background glows */}
-        <div className="absolute -right-16 -bottom-16 w-72 h-72 bg-[#A67C65] rounded-full blur-3xl opacity-20 pointer-events-none"/>
-      </div>
+        <div className="min-w-0">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#173B35]">Documents</h1>
+          <p className="mt-1 text-sm leading-relaxed text-[#52665E]">Manage your documents, organize them by category, and find them when you need them.</p>
+        </div>
+      </header>
 
       {/* ── SEARCH & FILTER TOOLBAR ── */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-[#D6CCC2]/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-[#DFE6E1]/80 shadow-xs">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-[#8C7D73] absolute left-3 top-1/2 -translate-y-1/2"/>
-          <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search documents by name or category..." className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAF7F2] rounded-xl border border-[#D6CCC2] focus:outline-none focus:ring-2 focus:ring-[#59463B] text-[#2D231E]"/>
+          <Search className="w-4 h-4 text-[#82928D] absolute left-3 top-1/2 -translate-y-1/2"/>
+          <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search documents by name or category..." className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAFBF9] rounded-xl border border-[#DFE6E1] focus:outline-none focus:ring-2 focus:ring-[#173B35] text-[#1B2C28]"/>
         </div>
 
-        <div className="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end text-xs">
+        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end text-xs">
           <button onClick={() => setOnlyStarred(!onlyStarred)} className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${onlyStarred
             ? 'bg-amber-50 text-amber-800 border-amber-300'
-            : 'border-[#D6CCC2] text-[#6B5E55] hover:bg-[#FAF7F2]'}`}>
+            : 'border-[#DFE6E1] text-[#52665E] hover:bg-[#FAFBF9]'}`}>
             <Star className="w-3.5 h-3.5" fill={onlyStarred ? "currentColor" : "none"}/>
             Starred Only
           </button>
 
-          <div className="flex items-center gap-1.5 bg-[#FAF7F2] px-3 py-1.5 rounded-xl border border-[#D6CCC2]">
-            <ArrowUpDown className="w-3.5 h-3.5 text-[#8C7D73]"/>
-            <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="bg-transparent text-[#43342B] font-semibold focus:outline-none cursor-pointer text-xs">
+          <div className="flex items-center gap-1.5 bg-[#FAFBF9] px-3 py-1.5 rounded-xl border border-[#DFE6E1]">
+            <ArrowUpDown className="w-3.5 h-3.5 text-[#82928D]"/>
+            <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="bg-transparent text-[#1B2C28] font-semibold focus:outline-none cursor-pointer text-xs">
               <option value="date">Sort: Upload Date</option>
               <option value="name">Sort: Document Name</option>
               <option value="size">Sort: File Size</option>
             </select>
           </div>
+          <Button onClick={() => setUploadModalOpen(true)} className="inline-flex items-center gap-2 rounded-xl bg-[#173B35] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#2D6A56]">
+            <FolderPlus className="h-4 w-4" />
+            Upload Document
+          </Button>
         </div>
       </div>
 
@@ -242,12 +181,12 @@ export default function DocumentsPage() {
         
         {/* Categories Sidebar */}
         <div className="lg:w-64 shrink-0 overflow-x-auto lg:overflow-visible">
-          <div className="flex lg:flex-col gap-1.5 min-w-max lg:min-w-0 bg-white p-2.5 rounded-2xl border border-[#D6CCC2]/80 shadow-xs">
+          <div className="flex lg:flex-col gap-1.5 min-w-max lg:min-w-0 bg-white p-2.5 rounded-2xl border border-[#DFE6E1]/80 shadow-xs">
             <button onClick={() => setActiveCategory('all')} className={cn("flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer", activeCategory === 'all'
-            ? "bg-[#59463B] text-white shadow-xs"
-            : "hover:bg-[#EDEDE9] text-[#43342B]")}>
+            ? "bg-[#173B35] text-white shadow-xs"
+            : "hover:bg-[#EEF3EF] text-[#1B2C28]")}>
               <span>All Documents</span>
-              <span className={cn("text-[10px] px-2 py-0.5 rounded-full font-bold", activeCategory === 'all' ? "bg-white/20 text-white" : "bg-[#EDEDE9] text-[#6B5E55]")}>
+              <span className={cn("text-[10px] px-2 py-0.5 rounded-full font-bold", activeCategory === 'all' ? "bg-white/20 text-white" : "bg-[#EEF3EF] text-[#52665E]")}>
                 {documents.length}
               </span>
             </button>
@@ -256,10 +195,10 @@ export default function DocumentsPage() {
             const count = documents.filter(d => d.category === cat.id).length;
             const isActive = activeCategory === cat.id;
             return (<button key={cat.id} onClick={() => setActiveCategory(cat.id)} className={cn("flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer", isActive
-                    ? "bg-[#59463B] text-white shadow-xs"
-                    : "hover:bg-[#EDEDE9] text-[#43342B]")}>
+                    ? "bg-[#173B35] text-white shadow-xs"
+                    : "hover:bg-[#EEF3EF] text-[#1B2C28]")}>
                   <span>{cat.label}</span>
-                  <span className={cn("text-[10px] px-2 py-0.5 rounded-full font-bold", isActive ? "bg-white/20 text-white" : "bg-[#EDEDE9] text-[#6B5E55]")}>
+                  <span className={cn("text-[10px] px-2 py-0.5 rounded-full font-bold", isActive ? "bg-white/20 text-white" : "bg-[#EEF3EF] text-[#52665E]")}>
                     {count}
                   </span>
                 </button>);
@@ -269,20 +208,20 @@ export default function DocumentsPage() {
 
         {/* Documents Grid */}
         <div className="flex-1">
-          {filteredDocs.length === 0 ? (<EmptyState icon={<FileText className="w-12 h-12 text-[#D6CCC2]"/>} title="No documents in this category" description="Upload your document or adjust filters to view items in your vault." action={<Button onClick={() => setUploadModalOpen(true)} className="bg-[#59463B] text-white">
+          {filteredDocs.length === 0 ? (<EmptyState icon={<FileText className="w-12 h-12 text-[#DFE6E1]"/>} title="No documents in this category" description="Upload your document or adjust filters to view items in your vault." action={<Button onClick={() => setUploadModalOpen(true)} className="bg-[#173B35] text-white">
                   <UploadCloud className="w-4 h-4 mr-2"/> Upload Document
                 </Button>}/>) : (<div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
               {filteredDocs.map(doc => {
                 const isStarred = doc.isStarred;
-                return (<Card key={doc.id} className="p-5 flex flex-col justify-between hover:shadow-lg transition-all duration-200 border-[#D6CCC2]/90 bg-white group">
+                return (<Card key={doc.id} className="p-5 flex flex-col justify-between hover:shadow-lg transition-all duration-200 border-[#DFE6E1]/90 bg-white group">
                     <div>
                       <div className="flex justify-between items-start mb-3">
-                        <div className="p-3 bg-[#FAF7F2] rounded-2xl text-[#59463B] group-hover:scale-105 transition-transform">
+                        <div className="p-3 bg-[#FAFBF9] rounded-2xl text-[#173B35] group-hover:scale-105 transition-transform">
                           <FileText className="w-6 h-6"/>
                         </div>
 
                         <div className="flex items-center gap-1.5">
-                          <button onClick={(e) => toggleStar(doc.id, e)} className={`p-1.5 rounded-lg transition-colors cursor-pointer ${isStarred ? 'text-amber-500 bg-amber-50' : 'text-[#D6CCC2] hover:text-[#7D6E63]'}`} title={isStarred ? "Starred" : "Star document"}>
+                          <button onClick={(e) => toggleStar(doc.id, e)} className={`p-1.5 rounded-lg transition-colors cursor-pointer ${isStarred ? 'text-amber-500 bg-amber-50' : 'text-[#DFE6E1] hover:text-[#687872]'}`} title={isStarred ? "Starred" : "Star document"}>
                             <Star className="w-4 h-4" fill={isStarred ? "currentColor" : "none"}/>
                           </button>
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -292,14 +231,14 @@ export default function DocumentsPage() {
                         </div>
                       </div>
 
-                      <h3 className="font-extrabold text-[#2D231E] text-sm mb-1 line-clamp-1 group-hover:text-[#59463B] transition-colors" title={doc.name}>
+                      <h3 className="font-extrabold text-[#1B2C28] text-sm mb-1 line-clamp-1 group-hover:text-[#173B35] transition-colors" title={doc.name}>
                         {doc.name}
                       </h3>
 
-                      <div className="text-xs text-[#7D6E63] space-y-1 mb-3">
+                      <div className="text-xs text-[#687872] space-y-1 mb-3">
                         <p className="font-semibold">{doc.type.toUpperCase()} • {formatFileSize(doc.fileSize || 1200000)}</p>
                         <p className="flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-[#8C7D73]"/> Added: {formatDate(doc.uploadDate)}
+                          <Clock className="w-3 h-3 text-[#82928D]"/> Added: {formatDate(doc.uploadDate)}
                         </p>
                         {doc.expiryDate && (<p className="text-amber-600 font-semibold">
                             Expires: {formatDate(doc.expiryDate)}
@@ -307,25 +246,25 @@ export default function DocumentsPage() {
                       </div>
 
                       {doc.usedIn && doc.usedIn.length > 0 && (<div className="mb-3">
-                          <span className="text-[10px] bg-[#EDEDE9] text-[#6B5E55] px-2.5 py-1 rounded-md font-bold">
+                          <span className="text-[10px] bg-[#EEF3EF] text-[#52665E] px-2.5 py-1 rounded-md font-bold">
                             🔗 Linked in {doc.usedIn.length} application{doc.usedIn.length > 1 ? 's' : ''}
                           </span>
                         </div>)}
                     </div>
 
-                    <div className="flex items-center justify-between pt-3.5 border-t border-[#E3D5CA]/50 text-xs">
-                      <span className="text-[10px] text-[#A67C65] font-extrabold flex items-center gap-1">
+                    <div className="flex items-center justify-between pt-3.5 border-t border-[#DFE6E1]/50 text-xs">
+                      <span className="text-[10px] text-[#2D6A56] font-extrabold flex items-center gap-1">
                         <Check className="w-3 h-3"/> Auto-Fill Ready
                       </span>
 
                       <div className="flex items-center gap-1">
-                        <button onClick={() => { setSelectedDoc(doc); setPreviewModalOpen(true); }} className="p-1.5 text-[#7D6E63] hover:text-[#59463B] hover:bg-[#EDEDE9] rounded-lg cursor-pointer" title="Preview Document">
+                        <button onClick={() => { setSelectedDoc(doc); setPreviewModalOpen(true); }} className="p-1.5 text-[#687872] hover:text-[#173B35] hover:bg-[#EEF3EF] rounded-lg cursor-pointer" title="Preview Document">
                           <Eye className="w-4 h-4"/>
                         </button>
-                        <button onClick={() => handleMockDownload(doc)} className="p-1.5 text-[#7D6E63] hover:text-[#59463B] hover:bg-[#EDEDE9] rounded-lg cursor-pointer" title="Download Copy">
+                        <button onClick={() => handleMockDownload(doc)} className="p-1.5 text-[#687872] hover:text-[#173B35] hover:bg-[#EEF3EF] rounded-lg cursor-pointer" title="Download Copy">
                           <Download className="w-4 h-4"/>
                         </button>
-                        <button onClick={() => { setSelectedDoc(doc); setDeleteModalOpen(true); }} className="p-1.5 text-[#8C7D73] hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer" title="Delete Document">
+                        <button onClick={() => { setSelectedDoc(doc); setDeleteModalOpen(true); }} className="p-1.5 text-[#82928D] hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer" title="Delete Document">
                           <Trash2 className="w-4 h-4"/>
                         </button>
                       </div>
@@ -339,7 +278,7 @@ export default function DocumentsPage() {
       {/* ── UPLOAD MODAL ── */}
       <Modal isOpen={uploadModalOpen} onClose={() => !isUploading && setUploadModalOpen(false)} title="Upload Document to Vault">
         <div className="space-y-4 font-sans text-sm">
-          <div className="border-2 border-dashed border-[#D6CCC2] rounded-2xl p-6 text-center cursor-pointer hover:bg-[#FAF7F2] transition-colors" onClick={() => fileInputRef.current?.click()} onDragOver={(e) => e.preventDefault()} onDrop={(e) => {
+          <div className="border-2 border-dashed border-[#DFE6E1] rounded-2xl p-6 text-center cursor-pointer hover:bg-[#FAFBF9] transition-colors" onClick={() => fileInputRef.current?.click()} onDragOver={(e) => e.preventDefault()} onDrop={(e) => {
             e.preventDefault();
             if (e.dataTransfer.files && e.dataTransfer.files[0]) {
                 const f = e.dataTransfer.files[0];
@@ -356,16 +295,16 @@ export default function DocumentsPage() {
                     setUploadName(f.name.replace(/\.[^/.]+$/, ''));
             }
         }}/>
-            <UploadCloud className="w-10 h-10 text-[#59463B] mx-auto mb-2"/>
-            <p className="font-bold text-[#2D231E]">
+            <UploadCloud className="w-10 h-10 text-[#173B35] mx-auto mb-2"/>
+            <p className="font-bold text-[#1B2C28]">
               Drag & Drop file here, or click to browse
             </p>
-            <p className="text-xs text-[#8C7D73] mt-1">
+            <p className="text-xs text-[#82928D] mt-1">
               Supports PDF, JPG, PNG (Max 10 MB). Stored locally in demo.
             </p>
 
-            {selectedFile && (<div className="mt-3 p-2.5 bg-[#FAF7F2] rounded-xl flex items-center justify-between text-xs">
-                <span className="font-bold text-[#59463B] truncate max-w-[200px]">
+            {selectedFile && (<div className="mt-3 p-2.5 bg-[#FAFBF9] rounded-xl flex items-center justify-between text-xs">
+                <span className="font-bold text-[#173B35] truncate max-w-[200px]">
                   {selectedFile.name} ({formatFileSize(selectedFile.size)})
                 </span>
                 <button type="button" onClick={(e) => { e.stopPropagation(); setSelectedFile(null); }} className="text-red-500 hover:text-red-700 cursor-pointer">
@@ -376,38 +315,38 @@ export default function DocumentsPage() {
 
           <div className="space-y-3">
             <div>
-              <label className="block text-xs font-bold text-[#43342B] mb-1">
+              <label className="block text-xs font-bold text-[#1B2C28] mb-1">
                 Document Title *
               </label>
-              <input type="text" value={uploadName} onChange={e => setUploadName(e.target.value)} placeholder="e.g. Caste Certificate / Degree Marksheet" className="w-full px-3.5 py-2.5 border rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#59463B]"/>
+              <input type="text" value={uploadName} onChange={e => setUploadName(e.target.value)} placeholder="e.g. Caste Certificate / Degree Marksheet" className="w-full px-3.5 py-2.5 border rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#173B35]"/>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-[#43342B] mb-1">
+                <label className="block text-xs font-bold text-[#1B2C28] mb-1">
                   Category
                 </label>
-                <select value={uploadCategory} onChange={e => setUploadCategory(e.target.value)} className="w-full px-3 py-2 border rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#59463B]">
+                <select value={uploadCategory} onChange={e => setUploadCategory(e.target.value)} className="w-full px-3 py-2 border rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#173B35]">
                   {DOCUMENT_CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#43342B] mb-1">
+                <label className="block text-xs font-bold text-[#1B2C28] mb-1">
                   Expiry Date (Optional)
                 </label>
-                <input type="date" value={uploadExpiry} onChange={e => setUploadExpiry(e.target.value)} className="w-full px-3 py-2 border rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#59463B]"/>
+                <input type="date" value={uploadExpiry} onChange={e => setUploadExpiry(e.target.value)} className="w-full px-3 py-2 border rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#173B35]"/>
               </div>
             </div>
           </div>
 
           {isUploading && (<div className="space-y-1.5 pt-2">
-              <div className="flex justify-between text-xs font-bold text-[#7D6E63]">
+              <div className="flex justify-between text-xs font-bold text-[#687872]">
                 <span>Extracting OCR fields & generating SHA-256 hash...</span>
                 <span>{uploadProgress}%</span>
               </div>
-              <div className="w-full bg-[#E3D5CA] rounded-full h-2 overflow-hidden">
-                <div className="bg-[#59463B] h-full rounded-full transition-all duration-150" style={{ width: `${uploadProgress}%` }}/>
+              <div className="w-full bg-[#DFE6E1] rounded-full h-2 overflow-hidden">
+                <div className="bg-[#173B35] h-full rounded-full transition-all duration-150" style={{ width: `${uploadProgress}%` }}/>
               </div>
             </div>)}
 
@@ -415,7 +354,7 @@ export default function DocumentsPage() {
             <Button variant="outline" size="sm" onClick={() => setUploadModalOpen(false)} disabled={isUploading}>
               Cancel
             </Button>
-            <Button size="sm" className="bg-[#59463B] hover:bg-[#2D231E] text-white font-bold" onClick={handleUploadSubmit} disabled={isUploading || (!uploadName.trim() && !selectedFile)}>
+            <Button size="sm" className="bg-[#173B35] hover:bg-[#1B2C28] text-white font-bold" onClick={handleUploadSubmit} disabled={isUploading || (!uploadName.trim() && !selectedFile)}>
               {isUploading ? 'Encrypting & Saving...' : 'Save to Vault'}
             </Button>
           </div>
@@ -427,30 +366,27 @@ export default function DocumentsPage() {
         {selectedDoc && (<div className="space-y-4 font-sans">
             <div className="flex justify-between items-center pb-2 border-b">
               <div>
-                <h3 className="font-bold text-[#2D231E] text-base">{selectedDoc.name}</h3>
-                <p className="text-xs text-[#8C7D73]">Category: {selectedDoc.category.toUpperCase()} • Uploaded: {formatDate(selectedDoc.uploadDate)}</p>
+                <h3 className="font-bold text-[#1B2C28] text-base">{selectedDoc.name}</h3>
+                <p className="text-xs text-[#82928D]">Category: {selectedDoc.category.toUpperCase()} • Uploaded: {formatDate(selectedDoc.uploadDate)}</p>
               </div>
-              <Badge className="bg-emerald-100 text-emerald-800 font-bold">
-                DIGILOCKER VERIFIED
-              </Badge>
             </div>
 
-            <div className="bg-[#FAF7F2] rounded-2xl p-6 border border-[#D6CCC2] flex flex-col items-center justify-center text-center space-y-2">
-              <FileText className="w-12 h-12 text-[#59463B]"/>
-              <p className="font-bold text-sm text-[#2D231E]">{selectedDoc.name}</p>
-              <p className="text-xs text-[#7D6E63]">
-                Digital Signature Checksum: <span className="font-mono text-[#59463B] font-bold">SHA256-VLT-{selectedDoc.id.toUpperCase()}</span>
+            <div className="bg-[#FAFBF9] rounded-2xl p-6 border border-[#DFE6E1] flex flex-col items-center justify-center text-center space-y-2">
+              <FileText className="w-12 h-12 text-[#173B35]"/>
+              <p className="font-bold text-sm text-[#1B2C28]">{selectedDoc.name}</p>
+              <p className="text-xs text-[#687872]">
+                Digital Signature Checksum: <span className="font-mono text-[#173B35] font-bold">SHA256-VLT-{selectedDoc.id.toUpperCase()}</span>
               </p>
             </div>
 
             {selectedDoc.extractedData && (<div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#8C7D73] mb-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#82928D] mb-2">
                   OCR Extracted Credential Fields:
                 </h4>
-                <div className="bg-[#FAF7F2] border rounded-xl p-3.5 grid grid-cols-2 gap-3 text-xs">
+                <div className="bg-[#FAFBF9] border rounded-xl p-3.5 grid grid-cols-2 gap-3 text-xs">
                   {Object.entries(selectedDoc.extractedData).map(([k, val]) => (<div key={k}>
-                      <span className="text-[#8C7D73] capitalize">{k.replace(/([A-Z])/g, ' $1')}:</span>
-                      <p className="font-bold text-[#2D231E]">{String(val)}</p>
+                      <span className="text-[#82928D] capitalize">{k.replace(/([A-Z])/g, ' $1')}:</span>
+                      <p className="font-bold text-[#1B2C28]">{String(val)}</p>
                     </div>))}
                 </div>
               </div>)}
@@ -469,7 +405,7 @@ export default function DocumentsPage() {
       {/* ── DELETE MODAL ── */}
       <Modal isOpen={deleteModalOpen} onClose={() => setDeleteModalOpen(false)} title="Delete Document">
         <div className="space-y-4 text-sm font-sans">
-          <p className="text-[#43342B]">
+          <p className="text-[#1B2C28]">
             Are you sure you want to remove <strong className="text-red-600">{selectedDoc?.name}</strong> from your document vault?
           </p>
           <div className="flex justify-end gap-2 pt-3">

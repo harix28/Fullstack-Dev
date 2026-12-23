@@ -3,28 +3,28 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { ShieldAlert, Compass, FileCheck, HelpCircle, Award } from 'lucide-react';
 const AboutPage = () => {
-    return (<div className="min-h-screen flex flex-col font-sans bg-[#F5EBE0] text-[#2D231E] transition-colors">
+    return (<div className="min-h-screen flex flex-col font-sans bg-[#F6F8F6] text-[#142420] transition-colors">
       <Navbar />
       
       <main className="flex-grow pt-16 pb-20">
         {/* HERO */}
         <section className="text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto mb-16 pt-8">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAF7F2] text-[#59463B] text-xs font-bold border border-[#D6CCC2] mb-4">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F6F8F6] text-[#173B35] text-xs font-bold border border-[#DFE6E1] mb-4">
             <Award className="w-3.5 h-3.5"/> College Major Capstone Project
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-[#2D231E] mb-5 tracking-tight">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-[#142420] mb-5 tracking-tight">
             About GovConnect
           </h1>
-          <p className="text-base sm:text-lg text-[#6B5E55] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-[#52665E] max-w-2xl mx-auto leading-relaxed">
             Bridging the gap between 1.4 billion citizens and critical government services through AI-assisted discoverability and private digital tooling.
           </p>
         </section>
 
         {/* MISSION */}
-        <section className="bg-white py-16 border-y border-[#D6CCC2] px-4 sm:px-6 lg:px-8 transition-colors">
+        <section className="bg-white py-16 border-y border-[#DFE6E1] px-4 sm:px-6 lg:px-8 transition-colors">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#A67C65] mb-3">Our Core Mission</h2>
-            <blockquote className="text-xl sm:text-3xl font-extrabold text-[#2D231E] leading-relaxed tracking-tight">
+            <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#2D6A56] mb-3">Our Core Mission</h2>
+            <blockquote className="text-xl sm:text-3xl font-extrabold text-[#142420] leading-relaxed tracking-tight">
               "To make government services accessible, understandable, and actionable for every Indian citizen regardless of literacy, language, or background."
             </blockquote>
           </div>
@@ -33,37 +33,37 @@ const AboutPage = () => {
         {/* HOW WE HELP */}
         <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-[#2D231E] mb-3">How We Empower Citizens</h2>
-            <p className="text-sm text-[#6B5E55]">Three pillars of the GovConnect ecosystem</p>
+            <h2 className="text-3xl font-bold text-[#142420] mb-3">How We Empower Citizens</h2>
+            <p className="text-sm text-[#52665E]">Three pillars of the GovConnect ecosystem</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white p-8 rounded-2xl shadow-xs border border-[#D6CCC2]/80 text-center hover:shadow-lg transition-shadow">
-              <div className="w-14 h-14 bg-[#FAF7F2] text-[#59463B] rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <div className="bg-white p-8 rounded-2xl shadow-xs border border-[#DFE6E1]/80 text-center hover:shadow-lg transition-shadow">
+              <div className="w-14 h-14 bg-[#F6F8F6] text-[#173B35] rounded-2xl flex items-center justify-center mx-auto mb-6">
                 <Compass size={28}/>
               </div>
-              <h3 className="text-xl font-bold text-[#2D231E] mb-3">1. Discover</h3>
-              <p className="text-[#6B5E55] text-xs sm:text-sm leading-relaxed">
+              <h3 className="text-xl font-bold text-[#142420] mb-3">1. Discover</h3>
+              <p className="text-[#52665E] text-xs sm:text-sm leading-relaxed">
                 We remove the guesswork from finding government schemes, vacancies, and local CSC services by matching your unique citizen profile against active eligibility rules.
               </p>
             </div>
             
-            <div className="bg-white p-8 rounded-2xl shadow-xs border border-[#D6CCC2]/80 text-center hover:shadow-lg transition-shadow">
-              <div className="w-14 h-14 bg-[#FAF7F2] text-[#A67C65] rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <div className="bg-white p-8 rounded-2xl shadow-xs border border-[#DFE6E1]/80 text-center hover:shadow-lg transition-shadow">
+              <div className="w-14 h-14 bg-[#F6F8F6] text-[#2D6A56] rounded-2xl flex items-center justify-center mx-auto mb-6">
                 <FileCheck size={28}/>
               </div>
-              <h3 className="text-xl font-bold text-[#2D231E] mb-3">2. Organize</h3>
-              <p className="text-[#6B5E55] text-xs sm:text-sm leading-relaxed">
+              <h3 className="text-xl font-bold text-[#142420] mb-3">2. Organize</h3>
+              <p className="text-[#52665E] text-xs sm:text-sm leading-relaxed">
                 Our encrypted Document Vault organizes certificates, marksheets, and identity proofs locally with simulated OCR data extraction for effortless repeated use.
               </p>
             </div>
 
-            <div className="bg-white p-8 rounded-2xl shadow-xs border border-[#D6CCC2]/80 text-center hover:shadow-lg transition-shadow">
+            <div className="bg-white p-8 rounded-2xl shadow-xs border border-[#DFE6E1]/80 text-center hover:shadow-lg transition-shadow">
               <div className="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
                 <HelpCircle size={28}/>
               </div>
-              <h3 className="text-xl font-bold text-[#2D231E] mb-3">3. Assist</h3>
-              <p className="text-[#6B5E55] text-xs sm:text-sm leading-relaxed">
+              <h3 className="text-xl font-bold text-[#142420] mb-3">3. Assist</h3>
+              <p className="text-[#52665E] text-xs sm:text-sm leading-relaxed">
                 Our "Ask Sarkar AI" assistant helps translate complex gazette rules into plain language and formats structured grievance submissions ready for official portals.
               </p>
             </div>
@@ -84,18 +84,18 @@ const AboutPage = () => {
         </section>
 
         {/* TECH & TEAM */}
-        <section className="bg-white py-16 border-t border-[#D6CCC2] px-4 sm:px-6 lg:px-8">
+        <section className="bg-white py-16 border-t border-[#DFE6E1] px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-2xl font-bold text-[#2D231E] mb-4">Built for Scale, Accessibility & Privacy</h2>
-            <p className="text-xs sm:text-sm text-[#6B5E55] max-w-2xl mx-auto mb-6 leading-relaxed">
+            <h2 className="text-2xl font-bold text-[#142420] mb-4">Built for Scale, Accessibility & Privacy</h2>
+            <p className="text-xs sm:text-sm text-[#52665E] max-w-2xl mx-auto mb-6 leading-relaxed">
               GovConnect uses modern reactive frontend architecture, bilingual i18n support, local client encryption, and responsive design adhering to Government of India (GIGW) digital guidelines.
             </p>
-            <div className="flex flex-wrap justify-center items-center gap-3 text-xs font-bold text-[#6B5E55]">
-              <span className="px-3 py-1 bg-[#EDEDE9] rounded-lg">React 18</span>
-              <span className="px-3 py-1 bg-[#EDEDE9] rounded-lg">TypeScript</span>
-              <span className="px-3 py-1 bg-[#EDEDE9] rounded-lg">Tailwind CSS</span>
-              <span className="px-3 py-1 bg-[#EDEDE9] rounded-lg">Bilingual Engine</span>
-              <span className="px-3 py-1 bg-[#EDEDE9] rounded-lg">Client-Side Vault</span>
+            <div className="flex flex-wrap justify-center items-center gap-3 text-xs font-bold text-[#52665E]">
+              <span className="px-3 py-1 bg-[#EEF4F0] rounded-lg">React 18</span>
+              <span className="px-3 py-1 bg-[#EEF4F0] rounded-lg">TypeScript</span>
+              <span className="px-3 py-1 bg-[#EEF4F0] rounded-lg">Tailwind CSS</span>
+              <span className="px-3 py-1 bg-[#EEF4F0] rounded-lg">Bilingual Engine</span>
+              <span className="px-3 py-1 bg-[#EEF4F0] rounded-lg">Client-Side Vault</span>
             </div>
           </div>
         </section>

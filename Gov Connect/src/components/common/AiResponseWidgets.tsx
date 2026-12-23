@@ -56,12 +56,12 @@ export function RecommendationCards({ recommendations, onAction, compact = false
                 <div className="flex items-center gap-2 min-w-0">
                   <div className={cn(
                     "w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-white shadow-xs",
-                    isScheme ? "bg-[#1a2f8a]" : (isJob ? "bg-indigo-600" : "bg-emerald-600")
+                    isScheme ? "bg-[#173B35]" : (isJob ? "bg-indigo-600" : "bg-emerald-600")
                   )}>
                     {isScheme ? <Award className="w-3.5 h-3.5" /> : (isJob ? <Briefcase className="w-3.5 h-3.5" /> : <ShieldCheck className="w-3.5 h-3.5" />)}
                   </div>
                   <div className="truncate">
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-[#1a2f8a] dark:group-hover:text-teal-300 transition-colors">
+                    <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-[#173B35] dark:group-hover:text-teal-300 transition-colors">
                       {item.title}
                     </h4>
                     {item.subtitle && (
@@ -104,7 +104,7 @@ export function RecommendationCards({ recommendations, onAction, compact = false
                 <button
                   type="button"
                   onClick={() => handleItemClick(item)}
-                  className="inline-flex items-center gap-1 font-bold text-[#1a2f8a] dark:text-teal-300 hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 font-bold text-[#173B35] dark:text-teal-300 hover:underline cursor-pointer"
                 >
                   <span>Explore Details</span>
                   <ArrowRight className="w-3 h-3" />
@@ -126,7 +126,7 @@ export function RecommendationCards({ recommendations, onAction, compact = false
                       href={item.official_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-500 hover:text-[#1a2f8a] dark:hover:text-teal-300"
+                      className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-500 hover:text-[#173B35] dark:hover:text-teal-300"
                     >
                       <span>Official Portal</span>
                       <ExternalLink className="w-2.5 h-2.5" />
@@ -217,7 +217,7 @@ export function AdminDataStatusModal({ isOpen, onClose }: { isOpen: boolean; onC
         <div className="p-5 space-y-4 text-xs text-slate-600 dark:text-slate-300 max-h-[75vh] overflow-y-auto">
           {loading ? (
             <div className="flex flex-col items-center justify-center py-8 gap-3">
-              <RefreshCw className="w-6 h-6 text-[#1a2f8a] animate-spin" />
+              <RefreshCw className="w-6 h-6 text-[#173B35] animate-spin" />
               <p className="text-slate-500 text-xs">Querying crawler and RAG status...</p>
             </div>
           ) : data ? (
@@ -226,7 +226,7 @@ export function AdminDataStatusModal({ isOpen, onClose }: { isOpen: boolean; onC
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
                   <span className="text-[10px] text-slate-400 uppercase font-bold">Total Sources</span>
-                  <div className="text-xl font-black text-[#1a2f8a] dark:text-teal-300">{data.total_sources_configured || 51}</div>
+                  <div className="text-xl font-black text-[#173B35] dark:text-teal-300">{data.total_sources_configured || 51}</div>
                   <span className="text-[10px] text-slate-500">Official Portals in Excel</span>
                 </div>
 
@@ -265,7 +265,7 @@ export function AdminDataStatusModal({ isOpen, onClose }: { isOpen: boolean; onC
               <div className="p-3.5 bg-blue-50/60 dark:bg-blue-950/40 rounded-xl border border-blue-200/80 dark:border-blue-800/80 space-y-2">
                 <div className="flex justify-between items-center text-[11px]">
                   <span className="font-bold text-slate-600 dark:text-slate-300">Active AI Model:</span>
-                  <span className="font-mono text-[#1a2f8a] dark:text-teal-300 font-bold">{data.active_model}</span>
+                  <span className="font-mono text-[#173B35] dark:text-teal-300 font-bold">{data.active_model}</span>
                 </div>
                 <div className="flex justify-between items-center text-[11px]">
                   <span className="font-bold text-slate-600 dark:text-slate-300">AI Provider:</span>
@@ -290,7 +290,7 @@ export function AdminDataStatusModal({ isOpen, onClose }: { isOpen: boolean; onC
         <div className="px-5 py-3 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-800 flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-[#1a2f8a] text-white font-bold text-xs hover:bg-[#0f1740] cursor-pointer"
+            className="px-4 py-1.5 rounded-xl bg-[#173B35] text-white font-bold text-xs hover:bg-[#12312B] cursor-pointer"
           >
             Close
           </button>

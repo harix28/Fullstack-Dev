@@ -29,7 +29,7 @@ export const SearchBar = React.forwardRef<HTMLInputElement, SearchBarProps>(
           value={currentVal}
           onChange={handleChange}
           placeholder={placeholder}
-          className="w-full rounded-xl border border-[#e2e8f0] bg-white py-2.5 pl-10 pr-10 text-sm text-[#1e293b] transition-colors duration-200 focus:outline-none focus:border-[#1a2f8a] focus:ring-2 focus:ring-[#1a2f8a]/20"
+          className="w-full rounded-xl border border-[#e2e8f0] bg-white py-2.5 pl-10 pr-10 text-sm text-[#1e293b] transition-colors duration-200 focus:outline-none focus:border-[#173B35] focus:ring-2 focus:ring-[#1a2f8a]/20"
           {...props}
         />
         {value && onClear && (

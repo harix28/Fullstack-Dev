@@ -39,21 +39,21 @@ export const DemoSwitcher = () => {
         });
     };
     return (<div className="relative inline-block text-left">
-      <button onClick={() => setIsOpen(!isOpen)} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#59463B] border border-amber-500/30 text-amber-900 hover:bg-amber-100/30 transition-all shadow-sm" title="Switch demo persona profile">
+      <button onClick={() => setIsOpen(!isOpen)} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#173B35] border border-amber-500/30 text-amber-900 hover:bg-amber-100/30 transition-all shadow-sm" title="Switch demo persona profile">
         <Sparkles className="w-3.5 h-3.5 text-amber-600 animate-pulse"/>
         <span className="hidden sm:inline">Demo Persona:</span>
-        <span className="font-bold text-[#59463B]">{user?.name || 'Citizen'}</span>
-        <ChevronDown className="w-3 h-3 text-[#8C7D73]"/>
+        <span className="font-bold text-[#173B35]">{user?.name || 'Citizen'}</span>
+        <ChevronDown className="w-3 h-3 text-[#7E938B]"/>
       </button>
 
       {isOpen && (<>
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)}/>
-          <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-white shadow-2xl border border-[#D6CCC2] py-3 z-50 animate-in fade-in zoom-in-95">
-            <div className="px-4 pb-2 border-b border-[#E3D5CA]/50">
-              <p className="text-xs font-bold text-[#2D231E] uppercase tracking-wider">
+          <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-white shadow-2xl border border-[#DFE6E1] py-3 z-50 animate-in fade-in zoom-in-95">
+            <div className="px-4 pb-2 border-b border-[#DFE6E1]/50">
+              <p className="text-xs font-bold text-[#142420] uppercase tracking-wider">
                 Demo Persona Switcher
               </p>
-              <p className="text-[11px] text-[#7D6E63]">
+              <p className="text-[11px] text-[#52665E]">
                 Switch profiles to test dynamic eligibility and job match calculations.
               </p>
             </div>
@@ -62,21 +62,21 @@ export const DemoSwitcher = () => {
               {presets.map((p) => {
                 const isCurrent = user?.name === p.name;
                 return (<button key={p.id} onClick={() => handleSelect(p.id, p.name)} className={`w-full text-left p-2.5 rounded-xl transition-all flex items-start justify-between ${isCurrent
-                        ? 'bg-[#FAF7F2] border border-[#D6CCC2]'
-                        : 'hover:bg-[#FAF7F2] border border-transparent'}`}>
+                        ? 'bg-[#F6F8F6] border border-[#DFE6E1]'
+                        : 'hover:bg-[#F6F8F6] border border-transparent'}`}>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-sm text-[#2D231E]">{p.name}</span>
-                        {isCurrent && <Check className="w-3.5 h-3.5 text-[#59463B]"/>}
+                        <span className="font-bold text-sm text-[#142420]">{p.name}</span>
+                        {isCurrent && <Check className="w-3.5 h-3.5 text-[#173B35]"/>}
                       </div>
-                      <p className="text-xs text-[#59463B] font-medium">{p.role}</p>
-                      <p className="text-[11px] text-[#7D6E63] mt-1 leading-snug">{p.desc}</p>
+                      <p className="text-xs text-[#173B35] font-medium">{p.role}</p>
+                      <p className="text-[11px] text-[#52665E] mt-1 leading-snug">{p.desc}</p>
                     </div>
                   </button>);
             })}
             </div>
 
-            <div className="px-3 pt-2 border-t border-[#E3D5CA]/50 text-[10px] text-center text-[#8C7D73]">
+            <div className="px-3 pt-2 border-t border-[#DFE6E1]/50 text-[10px] text-center text-[#7E938B]">
               Profile changes propagate instantly to all AI match calculations.
             </div>
           </div>

@@ -216,7 +216,7 @@ Sawaal poochein ya neeche diye gaye quick prompts par click karein!`,
             className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200/80 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-white cursor-pointer hover:scale-103 transition-transform group"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-[#0f1740] dark:text-slate-100 group-hover:text-[#1a2f8a] transition-colors">
+            <span className="text-[#142420] dark:text-slate-100 group-hover:text-[#173B35] transition-colors">
               Chat with Sarkar AI
             </span>
             <span className="text-[10px] bg-teal-50 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300 px-2 py-0.5 rounded-full font-extrabold border border-teal-200 dark:border-teal-800">
@@ -261,7 +261,7 @@ Sawaal poochein ya neeche diye gaye quick prompts par click karein!`,
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-teal-400 to-blue-500 flex items-center justify-center text-white shadow-xs">
                   <Bot className="w-5 h-5 text-white" />
                 </div>
-                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#1a2f8a]" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#173B35]" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
@@ -308,7 +308,7 @@ Sawaal poochein ya neeche diye gaye quick prompts par click karein!`,
           {!isMinimized && (
             <>
               {/* Context Breadcrumb Notification */}
-              <div className="px-3.5 py-1.5 bg-blue-50/80 dark:bg-blue-950/40 border-b border-blue-100 dark:border-blue-900/40 flex items-center justify-between text-[11px] text-[#1a2f8a] dark:text-blue-300">
+              <div className="px-3.5 py-1.5 bg-blue-50/80 dark:bg-blue-950/40 border-b border-blue-100 dark:border-blue-900/40 flex items-center justify-between text-[11px] text-[#173B35] dark:text-blue-300">
                 <span className="flex items-center gap-1 truncate">
                   <Sparkles className="w-3 h-3 text-teal-600 shrink-0" />
                   <span>Interactive with: <strong>{pageContext.name}</strong></span>
@@ -330,7 +330,7 @@ Sawaal poochein ya neeche diye gaye quick prompts par click karein!`,
                         {/* Avatar */}
                         <div className="shrink-0 mt-0.5">
                           {isUser ? (
-                            <div className="w-6 h-6 rounded-full bg-[#1a2f8a] text-white flex items-center justify-center font-bold text-[10px] shadow-xs">
+                            <div className="w-6 h-6 rounded-full bg-[#173B35] text-white flex items-center justify-center font-bold text-[10px] shadow-xs">
                               {user?.name?.slice(0, 1).toUpperCase() || 'U'}
                             </div>
                           ) : (
@@ -345,7 +345,7 @@ Sawaal poochein ya neeche diye gaye quick prompts par click karein!`,
                           <div className={cn(
                             "p-3 rounded-2xl whitespace-pre-wrap leading-relaxed shadow-xs",
                             isUser
-                              ? "bg-[#1a2f8a] text-white rounded-tr-xs"
+                              ? "bg-[#173B35] text-white rounded-tr-xs"
                               : "bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700 rounded-tl-xs"
                           )}>
                             {msg.content}
@@ -379,7 +379,7 @@ Sawaal poochein ya neeche diye gaye quick prompts par click karein!`,
                                 <button
                                   key={i}
                                   onClick={() => handleSend(sug)}
-                                  className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-[#1a2f8a] dark:text-blue-300 border border-slate-200/80 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-slate-700 transition-colors shadow-xs cursor-pointer text-left"
+                                  className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-[#173B35] dark:text-blue-300 border border-slate-200/80 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-slate-700 transition-colors shadow-xs cursor-pointer text-left"
                                 >
                                   {sug}
                                 </button>
@@ -458,7 +458,7 @@ Sawaal poochein ya neeche diye gaye quick prompts par click karein!`,
                     <button
                       onClick={() => handleSend()}
                       disabled={!inputValue.trim() || isTyping}
-                      className="absolute right-1 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-[#1a2f8a] text-white hover:bg-[#0f1740] disabled:opacity-30 transition-all cursor-pointer"
+                      className="absolute right-1 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-[#173B35] text-white hover:bg-[#12312B] disabled:opacity-30 transition-all cursor-pointer"
                       title="Send"
                     >
                       <Send className="w-3.5 h-3.5" />

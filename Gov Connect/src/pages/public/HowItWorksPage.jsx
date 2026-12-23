@@ -11,7 +11,7 @@ export default function HowItWorksPage() {
             title: 'Create Your Single Citizen Profile',
             subtitle: 'One Unified Profile • Zero Redundant Data Entry',
             icon: UserCheck,
-            color: 'bg-[#59463B]',
+            color: 'bg-[#173B35]',
             description: 'Input your core demographics, education level, category (General/OBC/SC/ST/EWS), income band, domicile state, and skills once. GovConnect stores this information locally to power all platform modules without repeated forms.',
             highlights: [
                 'Aadhaar-friendly demographic structure',
@@ -24,7 +24,7 @@ export default function HowItWorksPage() {
             title: 'Get Intelligent Scheme & Job Recommendations',
             subtitle: 'Dynamic Profile-Based AI Matching Engine',
             icon: Target,
-            color: 'bg-[#A67C65]',
+            color: 'bg-[#2D6A56]',
             description: 'Our rule-based recommendation engine checks your profile against eligibility criteria for 200+ Central and State welfare schemes and hundreds of Sarkari vacancies, generating an indicative match score (e.g., 92% Match).',
             highlights: [
                 'Visual eligibility checklists with instant pass/fail indicators',
@@ -50,7 +50,7 @@ export default function HowItWorksPage() {
             title: 'Take Action with Assisted Official Submission',
             subtitle: 'AI Drafting • Official Government Portal Hand-off',
             icon: Send,
-            color: 'bg-[#59463B]',
+            color: 'bg-[#173B35]',
             description: 'When applying for a scheme, job, or reporting a public grievance, GovConnect prepares all checklists and drafts a formal complaint letter. You review, confirm, and complete final authentication directly on authorized government websites.',
             highlights: [
                 'AI classifies department and severity for civic complaints',
@@ -59,20 +59,20 @@ export default function HowItWorksPage() {
             ],
         },
     ];
-    return (<div className="min-h-screen flex flex-col font-sans bg-[#F5EBE0] text-[#2D231E] transition-colors">
+    return (<div className="min-h-screen flex flex-col font-sans bg-[#F6F8F6] text-[#142420] transition-colors">
       <Navbar />
 
       <main className="flex-grow">
         {/* Header Hero */}
-        <section className="bg-[#59463B] py-16 md:py-20 border-b border-[#D6CCC2]">
+        <section className="bg-[#173B35] py-16 md:py-20 border-b border-[#DFE6E1]">
           <div className="max-w-5xl mx-auto px-4 text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E3D5CA]/70 text-[#59463B] text-xs font-bold uppercase tracking-wider mb-5 border border-[#D6CCC2]/60">
-              <Sparkles className="w-3.5 h-3.5 text-[#59463B]"/> Platform Architecture & User Journey
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DFE6E1]/70 text-[#173B35] text-xs font-bold uppercase tracking-wider mb-5 border border-[#DFE6E1]/60">
+              <Sparkles className="w-3.5 h-3.5 text-[#173B35]"/> Platform Architecture & User Journey
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-[#2D231E] tracking-tight leading-tight mb-5">
-              How <span className="text-[#A67C65]">GovConnect</span> Empowers Every Citizen
+            <h1 className="text-4xl md:text-5xl font-extrabold text-[#142420] tracking-tight leading-tight mb-5">
+              How <span className="text-[#2D6A56]">GovConnect</span> Empowers Every Citizen
             </h1>
-            <p className="text-base sm:text-lg text-[#6B5E55] max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg text-[#52665E] max-w-3xl mx-auto leading-relaxed">
               We bridge the gap between complex government portals and everyday citizens through a transparent 4-step digital workflow.
             </p>
           </div>
@@ -84,14 +84,14 @@ export default function HowItWorksPage() {
             {steps.map((s, index) => {
             const Icon = s.icon;
             const isEven = index % 2 === 1;
-            return (<div key={s.step} className={`flex flex-col ${isEven ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-10 bg-white p-8 sm:p-10 rounded-3xl border border-[#D6CCC2]/80 shadow-xs`}>
+            return (<div key={s.step} className={`flex flex-col ${isEven ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-10 bg-white p-8 sm:p-10 rounded-3xl border border-[#DFE6E1]/80 shadow-xs`}>
                   {/* Left / Visual Step Box */}
                   <div className="w-full lg:w-1/2 flex flex-col items-center justify-center relative">
-                    <div className="relative w-60 h-60 sm:w-72 sm:h-72 rounded-3xl bg-[#FAF7F2] flex items-center justify-center p-8 border border-[#D6CCC2] shadow-inner">
+                    <div className="relative w-60 h-60 sm:w-72 sm:h-72 rounded-3xl bg-[#F6F8F6] flex items-center justify-center p-8 border border-[#DFE6E1] shadow-inner">
                       <div className={`w-24 h-24 rounded-2xl ${s.color} text-white flex items-center justify-center shadow-xl`}>
                         <Icon className="w-12 h-12"/>
                       </div>
-                      <div className="absolute -top-3 -left-3 w-11 h-11 rounded-xl bg-[#2D231E] text-white flex items-center justify-center font-black text-base shadow-md">
+                      <div className="absolute -top-3 -left-3 w-11 h-11 rounded-xl bg-[#12312B] text-white flex items-center justify-center font-black text-base shadow-md">
                         {s.step}
                       </div>
                     </div>
@@ -99,18 +99,18 @@ export default function HowItWorksPage() {
 
                   {/* Right / Content Box */}
                   <div className="w-full lg:w-1/2 space-y-4">
-                    <div className="inline-block text-xs font-bold text-[#A67C65] uppercase tracking-wider">
+                    <div className="inline-block text-xs font-bold text-[#2D6A56] uppercase tracking-wider">
                       {s.subtitle}
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#2D231E] tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#142420] tracking-tight">
                       {s.title}
                     </h2>
-                    <p className="text-[#6B5E55] leading-relaxed text-xs sm:text-sm">
+                    <p className="text-[#52665E] leading-relaxed text-xs sm:text-sm">
                       {s.description}
                     </p>
                     <div className="pt-2 space-y-2">
-                      {s.highlights.map((h, i) => (<div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-[#43342B]">
-                          <CheckCircle2 className="w-4 h-4 text-[#A67C65] mt-0.5 shrink-0"/>
+                      {s.highlights.map((h, i) => (<div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-[#142420]">
+                          <CheckCircle2 className="w-4 h-4 text-[#2D6A56] mt-0.5 shrink-0"/>
                           <span>{h}</span>
                         </div>))}
                     </div>
@@ -121,10 +121,10 @@ export default function HowItWorksPage() {
         </section>
 
         {/* Assisted Submission Model Callout */}
-        <section className="bg-[#59463B] text-white py-16 px-4">
+        <section className="bg-[#173B35] text-white py-16 px-4">
           <div className="max-w-4xl mx-auto text-center space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A67C65]/20 text-[#D5BDAF] text-xs font-bold">
-              <ShieldCheck className="w-4 h-4 text-[#D5BDAF]"/> Transparent & Responsible Architecture
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2D6A56]/20 text-white/80 text-xs font-bold">
+              <ShieldCheck className="w-4 h-4 text-white/80"/> Transparent & Responsible Architecture
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Why We Use the Assisted Submission Model
@@ -133,7 +133,7 @@ export default function HowItWorksPage() {
               Official government applications require citizen authentication including biometric Aadhaar e-KYC, CAPTCHA validation, and OTPs. GovConnect empowers citizens by doing the heavy research and preparation work, while keeping final verification firmly in the citizen&apos;s hands.
             </p>
             <div className="pt-3 flex flex-wrap justify-center gap-3">
-              <Link to={ROUTES.REGISTER} className="px-6 py-3 rounded-xl bg-[#A67C65] hover:bg-[#D5BDAF] text-[#2D231E] font-bold text-xs sm:text-sm transition-all shadow-md flex items-center gap-2">
+              <Link to={ROUTES.REGISTER} className="px-6 py-3 rounded-xl bg-[#2D6A56] hover:bg-[#EEF4F0] text-[#142420] font-bold text-xs sm:text-sm transition-all shadow-md flex items-center gap-2">
                 Create Citizen Profile <ArrowRight className="w-4 h-4"/>
               </Link>
               <Link to={ROUTES.SERVICES} className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm transition-all border border-white/20">

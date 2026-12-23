@@ -53,7 +53,7 @@ export default function JobDetailPage() {
     <div className="space-y-6 max-w-7xl mx-auto font-sans pb-12">
       <Link 
         to={ROUTES.JOBS} 
-        className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-[#1a2f8a] transition-colors"
+        className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-[#173B35] transition-colors"
       >
         <ArrowLeft className="w-4 h-4 mr-1" /> Back to Jobs Board
       </Link>
@@ -69,7 +69,7 @@ export default function JobDetailPage() {
               <Badge variant="outline">Vacancies: {job.vacancies || 'N/A'}</Badge>
             </div>
 
-            <h1 className="text-2xl md:text-3xl font-extrabold text-[#0f1740] dark:text-white mb-2">
+            <h1 className="text-2xl md:text-3xl font-extrabold text-[#142420] dark:text-white mb-2">
               {job.title}
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
@@ -105,7 +105,7 @@ export default function JobDetailPage() {
 
           {/* Role Description & Responsibilities */}
           <section>
-            <h2 className="text-xl font-bold text-[#0f1740] dark:text-white mb-3">
+            <h2 className="text-xl font-bold text-[#142420] dark:text-white mb-3">
               Role Overview & Responsibilities
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
@@ -114,7 +114,7 @@ export default function JobDetailPage() {
 
             {job.responsibilities && (
               <Card className="p-5">
-                <h4 className="font-bold text-sm text-[#0f1740] dark:text-white mb-3">Key Duties:</h4>
+                <h4 className="font-bold text-sm text-[#142420] dark:text-white mb-3">Key Duties:</h4>
                 <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
                   {job.responsibilities.map((r: string, idx: number) => (
                     <li key={idx} className="flex items-start gap-2">
@@ -129,7 +129,7 @@ export default function JobDetailPage() {
 
           {/* Educational Criteria & Skills */}
           <section>
-            <h2 className="text-xl font-bold text-[#0f1740] dark:text-white mb-3">
+            <h2 className="text-xl font-bold text-[#142420] dark:text-white mb-3">
               Eligibility & Skill Requirements
             </h2>
             <Card className="p-5 space-y-4">
@@ -161,13 +161,13 @@ export default function JobDetailPage() {
           {/* Selection Process Stages */}
           {job.selectionProcess && (
             <section>
-              <h2 className="text-xl font-bold text-[#0f1740] dark:text-white mb-3">
+              <h2 className="text-xl font-bold text-[#142420] dark:text-white mb-3">
                 Selection Process Stages
               </h2>
               <div className="space-y-3">
                 {job.selectionProcess.map((step: string, idx: number) => (
                   <div key={idx} className="flex items-start gap-3 p-3 bg-white dark:bg-slate-800 border rounded-xl text-xs">
-                    <div className="w-6 h-6 rounded-full bg-[#1a2f8a] text-white flex items-center justify-center font-bold shrink-0">
+                    <div className="w-6 h-6 rounded-full bg-[#173B35] text-white flex items-center justify-center font-bold shrink-0">
                       {idx + 1}
                     </div>
                     <div className="pt-0.5 font-medium text-slate-800 dark:text-slate-200">
@@ -202,12 +202,12 @@ export default function JobDetailPage() {
           </Card>
 
           {/* Apply on Official Portal (Prompt Section 15) */}
-          <Card className="p-6 border-2 border-[#1a2f8a] shadow-md space-y-4">
+          <Card className="p-6 border-2 border-[#173B35] shadow-md space-y-4">
             <div>
-              <Badge className="bg-blue-50 text-[#1a2f8a] border-blue-200 text-[10px] mb-2">
+              <Badge className="bg-blue-50 text-[#173B35] border-blue-200 text-[10px] mb-2">
                 Official Commission Portal
               </Badge>
-              <h3 className="font-bold text-[#0f1740] dark:text-white text-base">
+              <h3 className="font-bold text-[#142420] dark:text-white text-base">
                 Apply on Official Website
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -216,7 +216,7 @@ export default function JobDetailPage() {
             </div>
 
             <Button
-              className="w-full bg-[#1a2f8a] hover:bg-[#0f1740] text-white font-bold text-sm py-3 h-auto gap-2 shadow"
+              className="w-full bg-[#173B35] hover:bg-[#12312B] text-white font-bold text-sm py-3 h-auto gap-2 shadow"
               onClick={() => window.open(job.applyUrl || 'https://ssc.gov.in', '_blank')}
             >
               Apply on Official Website <ExternalLink className="w-4 h-4" />
@@ -225,7 +225,7 @@ export default function JobDetailPage() {
 
           {/* Important Dates */}
           <Card className="p-5 space-y-3">
-            <h4 className="font-bold text-sm text-[#0f1740] dark:text-white flex items-center gap-2">
+            <h4 className="font-bold text-sm text-[#142420] dark:text-white flex items-center gap-2">
               <Calendar className="w-4 h-4 text-amber-500" /> Important Dates
             </h4>
             

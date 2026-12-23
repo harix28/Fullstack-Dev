@@ -35,15 +35,15 @@ const ToastItem = ({ toast, onRemove }) => {
         success: <CheckCircle2 className="w-5 h-5 text-green-600"/>,
         error: <XCircle className="w-5 h-5 text-red-600"/>,
         warning: <AlertTriangle className="w-5 h-5 text-amber-600"/>,
-        info: <Info className="w-5 h-5 text-[#59463B]"/>,
+        info: <Info className="w-5 h-5 text-[#173B35]"/>,
     };
-    return (<div className="pointer-events-auto bg-white border border-[#D6CCC2] rounded-xl shadow-lg p-4 min-w-[300px] max-w-sm flex items-start gap-3 animate-in slide-in-from-right-full fade-in duration-300">
+    return (<div className="pointer-events-auto bg-white border border-[#DFE6E1] rounded-xl shadow-lg p-4 min-w-[300px] max-w-sm flex items-start gap-3 animate-in slide-in-from-right-full fade-in duration-300">
       <div className="shrink-0 mt-0.5">{icons[toast.variant || 'info']}</div>
       <div className="flex-1 mr-4">
-        <h4 className="text-sm font-medium text-[#2D231E]">{toast.title}</h4>
-        {toast.description && (<p className="text-sm text-[#7D6E63] mt-1">{toast.description}</p>)}
+        <h4 className="text-sm font-medium text-[#1B2C28]">{toast.title}</h4>
+        {toast.description && (<p className="text-sm text-[#687872] mt-1">{toast.description}</p>)}
       </div>
-      <button onClick={onRemove} className="shrink-0 text-[#7D6E63] hover:text-[#2D231E] focus:outline-none">
+      <button onClick={onRemove} className="shrink-0 text-[#687872] hover:text-[#1B2C28] focus:outline-none">
         <X className="w-4 h-4"/>
       </button>
     </div>);

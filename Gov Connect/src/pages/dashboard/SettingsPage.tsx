@@ -29,7 +29,7 @@ export default function SettingsPage() {
       role="switch"
       aria-checked={checked}
       onClick={onChange}
-      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${checked ? 'bg-[#1a2f8a]' : 'bg-slate-200 dark:bg-slate-700'}`}
+      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${checked ? 'bg-[#173B35]' : 'bg-slate-200 dark:bg-slate-700'}`}
     >
       <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${checked ? 'translate-x-5' : 'translate-x-0'}`} />
     </button>
@@ -48,7 +48,7 @@ export default function SettingsPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-12 font-sans">
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-[#0f1740] dark:text-white mb-1">
+        <h1 className="text-2xl md:text-3xl font-bold text-[#142420] dark:text-white mb-1">
           Settings & Preferences
         </h1>
         <p className="text-slate-600 dark:text-slate-400 text-sm">
@@ -58,7 +58,7 @@ export default function SettingsPage() {
 
       {/* ── APPEARANCE & THEME ── */}
       <section>
-        <h2 className="text-lg font-bold text-[#0f1740] dark:text-white mb-3 flex items-center gap-2">
+        <h2 className="text-lg font-bold text-[#142420] dark:text-white mb-3 flex items-center gap-2">
           <Sun className="w-5 h-5 text-amber-500" /> Platform Visual Theme
         </h2>
         <Card className="p-6 space-y-3">
@@ -69,8 +69,8 @@ export default function SettingsPage() {
                 High-contrast, accessible typography optimized for all screen types and e-governance standards.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#1a2f8a] border border-blue-200">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#1a2f8a]" /> Active & Enforced
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#173B35] border border-blue-200">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#173B35]" /> Active & Enforced
             </span>
           </div>
         </Card>
@@ -78,8 +78,8 @@ export default function SettingsPage() {
 
       {/* ── LANGUAGE & LOCALIZATION (Prompt Section 32) ── */}
       <section>
-        <h2 className="text-lg font-bold text-[#0f1740] dark:text-white mb-3 flex items-center gap-2">
-          <Globe className="w-5 h-5 text-[#1a2f8a]" /> Language & Localization
+        <h2 className="text-lg font-bold text-[#142420] dark:text-white mb-3 flex items-center gap-2">
+          <Globe className="w-5 h-5 text-[#173B35]" /> Language & Localization
         </h2>
         <Card className="p-6">
           <div className="flex items-center justify-between mb-4">
@@ -94,24 +94,24 @@ export default function SettingsPage() {
               onClick={() => setLanguage('en')}
               className={`p-3 rounded-xl border text-xs font-semibold flex items-center justify-between transition-all ${
                 language === 'en'
-                  ? 'border-[#1a2f8a] bg-blue-50 text-[#1a2f8a]'
+                  ? 'border-[#173B35] bg-blue-50 text-[#173B35]'
                   : 'border-slate-200 text-slate-600 hover:bg-slate-50'
               }`}
             >
               <span>English (Default)</span>
-              {language === 'en' && <CheckCircle2 className="w-4 h-4 text-[#1a2f8a]" />}
+              {language === 'en' && <CheckCircle2 className="w-4 h-4 text-[#173B35]" />}
             </button>
 
             <button
               onClick={() => setLanguage('hi')}
               className={`p-3 rounded-xl border text-xs font-semibold flex items-center justify-between transition-all ${
                 language === 'hi'
-                  ? 'border-[#1a2f8a] bg-blue-50 text-[#1a2f8a]'
+                  ? 'border-[#173B35] bg-blue-50 text-[#173B35]'
                   : 'border-slate-200 text-slate-600 hover:bg-slate-50'
               }`}
             >
               <span>हिंदी (Hindi)</span>
-              {language === 'hi' && <CheckCircle2 className="w-4 h-4 text-[#1a2f8a]" />}
+              {language === 'hi' && <CheckCircle2 className="w-4 h-4 text-[#173B35]" />}
             </button>
 
             <div className="p-3 rounded-xl border border-dashed border-slate-300 text-slate-400 text-xs font-medium flex items-center justify-between">
@@ -124,8 +124,8 @@ export default function SettingsPage() {
 
       {/* ── NOTIFICATIONS ── */}
       <section>
-        <h2 className="text-lg font-bold text-[#0f1740] dark:text-white mb-3 flex items-center gap-2">
-          <Bell className="w-5 h-5 text-[#1a2f8a]" /> Notification Alerts
+        <h2 className="text-lg font-bold text-[#142420] dark:text-white mb-3 flex items-center gap-2">
+          <Bell className="w-5 h-5 text-[#173B35]" /> Notification Alerts
         </h2>
         <Card className="divide-y divide-slate-100 dark:divide-slate-800">
           <div className="p-5 flex items-center justify-between">
@@ -148,8 +148,8 @@ export default function SettingsPage() {
 
       {/* ── PRIVACY & SAVED DATA (Prompt Section 51) ── */}
       <section>
-        <h2 className="text-lg font-bold text-[#0f1740] dark:text-white mb-3 flex items-center gap-2">
-          <Shield className="w-5 h-5 text-[#1a2f8a]" /> Privacy & Local Data Storage
+        <h2 className="text-lg font-bold text-[#142420] dark:text-white mb-3 flex items-center gap-2">
+          <Shield className="w-5 h-5 text-[#173B35]" /> Privacy & Local Data Storage
         </h2>
         <Card className="divide-y divide-slate-100 dark:divide-slate-800">
           <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

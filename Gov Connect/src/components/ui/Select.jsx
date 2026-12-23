@@ -4,13 +4,13 @@ import { cn } from '@/utils/cn';
 export const Select = React.forwardRef(({ className, label, error, options, placeholder, id, ...props }, ref) => {
     const selectId = id || Math.random().toString(36).substring(7);
     return (<div className={cn('flex flex-col', className)}>
-        {label && (<label htmlFor={selectId} className="text-sm font-medium text-[#2D231E] mb-1 block">
+        {label && (<label htmlFor={selectId} className="text-sm font-medium text-[#1B2C28] mb-1 block">
             {label}
           </label>)}
         <div className="relative">
-          <select id={selectId} ref={ref} className={cn('w-full appearance-none rounded-lg border px-3 py-2 pr-10 text-sm text-[#2D231E] bg-white transition-colors duration-200 focus:outline-none focus:ring-2', error
+          <select id={selectId} ref={ref} className={cn('w-full appearance-none rounded-lg border px-3 py-2 pr-10 text-sm text-[#1B2C28] bg-white transition-colors duration-200 focus:outline-none focus:ring-2', error
             ? 'border-red-500 ring-red-500/20 focus:border-red-500'
-            : 'border-[#D6CCC2] focus:border-[#59463B] focus:ring-[#59463B]/20')} {...props}>
+            : 'border-[#DFE6E1] focus:border-[#173B35] focus:ring-[#173B35]/20')} {...props}>
             {placeholder && (<option value="" disabled hidden>
                 {placeholder}
               </option>)}
@@ -18,7 +18,7 @@ export const Select = React.forwardRef(({ className, label, error, options, plac
                 {option.label}
               </option>))}
           </select>
-          <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[#7D6E63]">
+          <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[#687872]">
             <ChevronDown className="w-4 h-4"/>
           </div>
         </div>

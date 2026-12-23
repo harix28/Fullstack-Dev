@@ -118,7 +118,7 @@ export default function GrievancesPage() {
               className={cn(
                 "flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer",
                 isSelected
-                  ? "bg-[#1a2f8a] text-white shadow-xs"
+                  ? "bg-[#173B35] text-white shadow-xs"
                   : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
               )}
             >
@@ -138,7 +138,7 @@ export default function GrievancesPage() {
           title="No grievances in this category"
           description={activeTab === 'all' ? "Need help resolving a public or municipal issue? File a grievance with AI auto-drafting." : `You have no ${activeTab} grievances at this time.`}
           action={
-            <Button onClick={() => navigate(ROUTES.GRIEVANCE_NEW)} className="bg-[#1a2f8a] text-white font-bold">
+            <Button onClick={() => navigate(ROUTES.GRIEVANCE_NEW)} className="bg-[#173B35] text-white font-bold">
               <PlusCircle className="w-4 h-4 mr-2" />
               File New Grievance
             </Button>
@@ -174,7 +174,7 @@ export default function GrievancesPage() {
                     </div>
 
                     {/* Title & Description */}
-                    <h3 className="font-extrabold text-base sm:text-lg text-[#0f1740] dark:text-white group-hover:text-[#1a2f8a] dark:group-hover:text-blue-400 transition-colors">
+                    <h3 className="font-extrabold text-base sm:text-lg text-[#142420] dark:text-white group-hover:text-[#173B35] dark:group-hover:text-blue-400 transition-colors">
                       <Link to={`${ROUTES.GRIEVANCES}/${grievance.id}`}>
                         {grievance.title}
                       </Link>
@@ -229,7 +229,7 @@ export default function GrievancesPage() {
                   <div className="flex sm:flex-col gap-2 shrink-0 pt-2 sm:pt-0">
                     <Button 
                       asChild 
-                      className="bg-[#1a2f8a] hover:bg-[#0f1740] text-white text-xs font-bold rounded-xl h-9 px-4"
+                      className="bg-[#173B35] hover:bg-[#12312B] text-white text-xs font-bold rounded-xl h-9 px-4"
                     >
                       <Link to={`${ROUTES.GRIEVANCES}/${grievance.id}`}>
                         Track Progress & SLA →

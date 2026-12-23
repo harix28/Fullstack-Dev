@@ -1,166 +1,128 @@
-import React, { useState } from 'react';
-import { Outlet, Link, useLocation } from 'react-router-dom';
-import { Menu, X, Bell, Shield, Bookmark, User, LogOut, Settings } from 'lucide-react';
-import Sidebar from './Sidebar';
-import MobileNav from './MobileNav';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import {
+  LayoutDashboard, FileText, Briefcase, Globe2, FolderOpen, MessageSquare,
+  Bot, Shield, Search, Bell, Bookmark, User, Settings, LogOut, ChevronDown,
+  Menu, X,
+} from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { useSaved } from '@/context/SavedContext';
 import FloatingAssistantModal from '@/components/common/FloatingAssistantModal';
 import ROUTES from '@/constants/routes';
 import { cn } from '@/utils/cn';
+import useScrolled from '@/utils/useScrolled';
+
+const navigation = [
+  { label: 'Overview', icon: LayoutDashboard, href: ROUTES.DASHBOARD },
+  { label: 'Schemes', icon: FileText, href: ROUTES.SCHEMES },
+  { label: 'Jobs', icon: Briefcase, href: ROUTES.JOBS },
+  { label: 'Services', icon: Globe2, href: ROUTES.SERVICES },
+  { label: 'Documents', icon: FolderOpen, href: ROUTES.DOCUMENTS },
+  { label: 'Grievances', icon: MessageSquare, href: ROUTES.GRIEVANCES },
+  { label: 'Ask Sarkar', icon: Bot, href: ROUTES.ASSISTANT },
+];
+
 export default function DashboardLayout() {
-    const { user, logout } = useAuth();
-    const location = useLocation();
-    const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-    const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-    const getPageTitle = () => {
-        const path = location.pathname;
-        if (path.includes('jobs'))
-            return 'Jobs & Recruitment Tracker';
-        if (path.includes('documents'))
-            return 'Digital Document Vault';
-        if (path.includes('grievances'))
-            return 'Grievance Redressal Assistant';
-        if (path.includes('assistant') || path.includes('ask-sarkar'))
-            return 'Ask Sarkar AI Assistant';
-        if (path.includes('notifications'))
-            return 'Citizen Notifications';
-        if (path.includes('profile'))
-            return 'My Citizen Profile';
-        if (path.includes('saved'))
-            return 'Saved Items & Bookmarks';
-        if (path.includes('settings'))
-            return 'Settings & Security';
-        return 'Government Schemes Matching';
+  const { user, logout } = useAuth();
+  const { savedSchemeIds = [], savedJobIds = [] } = useSaved() || {};
+  const totalSaved = savedSchemeIds.length + savedJobIds.length;
+  const location = useLocation();
+  const scrolled = useScrolled();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const accountRef = useRef(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setAccountOpen(false);
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const close = (event) => {
+      if (accountRef.current && !accountRef.current.contains(event.target)) setAccountOpen(false);
     };
-    const getInitials = (name) => {
-        if (!name)
-            return 'CS';
-        return name.substring(0, 2).toUpperCase();
+    const escape = (event) => {
+      if (event.key === 'Escape') {
+        setAccountOpen(false);
+        setMenuOpen(false);
+      }
     };
-    return (<div className="min-h-screen bg-[#F5EBE0] text-[#2D231E] font-sans transition-colors">
-      
-      {/* Desktop Persistent Sidebar */}
-      <Sidebar />
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', escape);
+    };
+  }, []);
 
-      {/* Mobile Drawer Backdrop */}
-      {mobileSidebarOpen && (<div className="md:hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-40" onClick={() => setMobileSidebarOpen(false)}/>)}
+  const initials = (user?.name || 'Citizen').split(' ').filter(Boolean).map(part => part[0]).join('').slice(0, 2).toUpperCase();
 
-      {/* Mobile Sidebar Drawer (No Overview, No Local Services) */}
-      <div className={cn("md:hidden fixed inset-y-0 left-0 w-64 bg-white z-50 transform transition-transform duration-300 ease-in-out border-r border-[#D6CCC2] shadow-2xl flex flex-col", mobileSidebarOpen ? "translate-x-0" : "-translate-x-full")}>
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#D6CCC2]">
-          <Link to={ROUTES.SCHEMES} className="flex items-center gap-2">
-            <Shield className="h-6 w-6 text-[#59463B]"/>
-            <span className="font-bold text-lg text-[#2D231E]">GovConnect</span>
-          </Link>
-          <button onClick={() => setMobileSidebarOpen(false)} className="p-1 text-[#8C7D73] cursor-pointer">
-            <X className="h-6 w-6"/>
-          </button>
-        </div>
-
-        <div className="p-4 flex-1 overflow-y-auto space-y-1 text-sm font-semibold">
-          <Link to={ROUTES.SCHEMES} onClick={() => setMobileSidebarOpen(false)} className="block py-2.5 px-3 rounded-lg text-[#43342B] hover:bg-[#EDEDE9]">
-            🎯 Schemes Matching
-          </Link>
-          <Link to={ROUTES.JOBS} onClick={() => setMobileSidebarOpen(false)} className="block py-2.5 px-3 rounded-lg text-[#43342B] hover:bg-[#EDEDE9]">
-            💼 Govt Jobs Tracker
-          </Link>
-          <Link to={ROUTES.DOCUMENTS} onClick={() => setMobileSidebarOpen(false)} className="block py-2.5 px-3 rounded-lg text-[#43342B] hover:bg-[#EDEDE9]">
-            📁 Document Vault
-          </Link>
-          <Link to={ROUTES.GRIEVANCES} onClick={() => setMobileSidebarOpen(false)} className="block py-2.5 px-3 rounded-lg text-[#43342B] hover:bg-[#EDEDE9]">
-            📝 Grievance Redress
-          </Link>
-          <Link to={ROUTES.ASSISTANT} onClick={() => setMobileSidebarOpen(false)} className="flex items-center justify-between py-2.5 px-3 rounded-lg text-[#43342B] hover:bg-[#EDEDE9]">
-            <span>🤖 Ask Sarkar AI</span>
-            <span className="text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full">
-              Coming Soon
+  return (
+    <div className="min-h-screen w-full bg-[#F6F8F6] font-sans text-[#142420]">
+      <header className={cn('sticky top-0 z-40 w-full top-nav-surface', scrolled && 'top-nav-scrolled')}>
+        <div className="flex min-h-16 w-full items-center justify-between gap-2 px-4 sm:gap-10 sm:px-6 lg:px-8">
+          <Link to={ROUTES.DASHBOARD} className="flex shrink-0 items-center gap-2.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#173B35] text-white">
+              <Shield className="h-5 w-5" />
             </span>
+            <span className="text-xl font-extrabold tracking-tight">Gov<span className="text-[#2D6A56]">Connect</span></span>
           </Link>
-
-          <div className="border-t border-[#E3D5CA]/50 my-2"/>
-
-          <Link to={ROUTES.PROFILE} onClick={() => setMobileSidebarOpen(false)} className="block py-2 px-3 text-xs text-[#6B5E55] hover:bg-[#EDEDE9] rounded">
-            My Profile
-          </Link>
-          <Link to={ROUTES.SAVED || '/dashboard/saved'} onClick={() => setMobileSidebarOpen(false)} className="block py-2 px-3 text-xs text-[#6B5E55] hover:bg-[#EDEDE9] rounded">
-            Saved Items
-          </Link>
-          <Link to={ROUTES.SETTINGS} onClick={() => setMobileSidebarOpen(false)} className="block py-2 px-3 text-xs text-[#6B5E55] hover:bg-[#EDEDE9] rounded">
-            Settings
-          </Link>
-        </div>
-
-        <div className="p-4 border-t border-[#D6CCC2]">
-          <button onClick={logout} className="w-full py-2 text-center text-xs font-bold text-red-600 bg-red-50 rounded-lg cursor-pointer">
-            Sign Out
-          </button>
-        </div>
-      </div>
-
-      {/* Top Header Bar */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#D6CCC2]/80 h-16 md:ml-64 flex items-center justify-between px-4 sm:px-6 transition-colors shadow-xs">
-        
-        {/* Left: Mobile Hamburger + Current Title */}
-        <div className="flex items-center gap-3">
-          <button className="md:hidden p-1.5 text-[#6B5E55] hover:text-[#59463B] cursor-pointer" onClick={() => setMobileSidebarOpen(true)}>
-            <Menu className="h-6 w-6"/>
-          </button>
-          
-          <h1 className="text-base sm:text-lg font-extrabold text-[#2D231E] truncate tracking-tight">
-            {getPageTitle()}
-          </h1>
-        </div>
-
-        {/* Right: Controls & Profile */}
-        <div className="flex items-center gap-2 sm:gap-3">
-
-          {/* Notifications Icon */}
-          <Link to={ROUTES.NOTIFICATIONS} className="relative p-2 text-[#7D6E63] hover:text-[#59463B] rounded-lg hover:bg-[#EDEDE9] transition-colors" title="Notifications">
-            <Bell className="h-4.5 w-4.5"/>
-            <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"/>
-          </Link>
-
-          {/* User Avatar & Dropdown */}
-          <div className="relative">
-            <button onClick={() => setUserDropdownOpen(!userDropdownOpen)} className="flex items-center justify-center h-8.5 w-8.5 rounded-full bg-[#59463B] text-white font-bold text-xs focus:outline-none ring-2 ring-[#E3D5CA] shadow-xs cursor-pointer">
-              {getInitials(user?.name)}
-            </button>
-
-            {userDropdownOpen && (<div className="absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-xl py-1.5 border border-[#D6CCC2] text-xs z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                <div className="px-3.5 py-2 border-b border-[#E3D5CA]/50">
-                  <p className="font-bold text-[#2D231E] truncate">{user?.name || 'Citizen'}</p>
-                  <p className="text-[10px] text-[#8C7D73] truncate">{user?.education} • {user?.state}</p>
+          <nav aria-label="Citizen navigation" className="hidden min-w-0 items-center gap-4 xl:flex">
+            {navigation.map(({ label, icon: Icon, href }) => (
+              <NavLink key={href} to={href} end={href === ROUTES.DASHBOARD}
+                className={({ isActive }) => cn('flex items-center gap-2 whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors',
+                  isActive ? 'bg-[#E1ECE5] text-[#173B35]' : 'text-[#52665E] hover:bg-[#EEF4F0] hover:text-[#173B35]')}>
+                <Icon className="h-4 w-4" />{label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="flex shrink-0 items-center gap-1 sm:gap-5">
+            <Link to={ROUTES.SCHEMES} aria-label="Search schemes" className="hidden rounded-xl p-2 text-[#52665E] hover:bg-[#EEF4F0] sm:block">
+              <Search className="h-5 w-5" />
+            </Link>
+            <Link to={ROUTES.NOTIFICATIONS} aria-label="Notifications" className="rounded-xl p-2 text-[#52665E] hover:bg-[#EEF4F0]">
+              <Bell className="h-5 w-5" />
+            </Link>
+            <div ref={accountRef} className="relative">
+              <button type="button" aria-label="Account menu" aria-expanded={accountOpen} onClick={() => setAccountOpen(!accountOpen)}
+                className="flex items-center gap-1 rounded-xl border border-[#DFE6E1] bg-white/80 p-1 text-[#52665E]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#173B35] text-xs font-bold text-white">{initials}</span>
+                <ChevronDown className="mr-1 h-4 w-4" />
+              </button>
+              {accountOpen && (
+                <div className="absolute right-0 mt-2 w-56 rounded-xl border border-[#DFE6E1] bg-white p-2 shadow-lg">
+                  <p className="truncate px-3 py-2 text-sm font-bold">{user?.name || 'Citizen'}</p>
+                  {[{ label: 'My profile', icon: User, href: ROUTES.PROFILE }, { label: 'Saved items' + (totalSaved ? ' (' + totalSaved + ')' : ''), icon: Bookmark, href: ROUTES.SAVED }, { label: 'Settings', icon: Settings, href: ROUTES.SETTINGS }].map(({ label, icon: Icon, href }) => (
+                    <Link key={href} to={href} onClick={() => setAccountOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-[#EEF4F0]">
+                      <Icon className="h-4 w-4" />{label}
+                    </Link>
+                  ))}
+                  <button type="button" onClick={logout} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50"><LogOut className="h-4 w-4" />Sign out</button>
                 </div>
-                <Link to={ROUTES.PROFILE} onClick={() => setUserDropdownOpen(false)} className="flex items-center gap-2 px-3.5 py-2 hover:bg-[#FAF7F2] text-[#43342B]">
-                  <User className="w-3.5 h-3.5"/> My Profile
-                </Link>
-                <Link to={ROUTES.SAVED || '/dashboard/saved'} onClick={() => setUserDropdownOpen(false)} className="flex items-center gap-2 px-3.5 py-2 hover:bg-[#FAF7F2] text-[#43342B]">
-                  <Bookmark className="w-3.5 h-3.5 text-amber-500"/> Saved Items
-                </Link>
-                <Link to={ROUTES.SETTINGS} onClick={() => setUserDropdownOpen(false)} className="flex items-center gap-2 px-3.5 py-2 hover:bg-[#FAF7F2] text-[#43342B]">
-                  <Settings className="w-3.5 h-3.5"/> Settings
-                </Link>
-                <div className="border-t border-[#E3D5CA]/50 my-1"/>
-                <button onClick={logout} className="w-full flex items-center gap-2 px-3.5 py-2 text-red-600 hover:bg-red-50 text-left font-semibold cursor-pointer">
-                  <LogOut className="w-3.5 h-3.5"/> Sign Out
-                </button>
-              </div>)}
+              )}
+            </div>
+            <button type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}
+              className="rounded-xl p-2 text-[#52665E] hover:bg-[#EEF4F0] xl:hidden">
+              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
-
         </div>
+        {menuOpen && (
+          <nav aria-label="Mobile citizen navigation" className="grid grid-cols-2 gap-1 border-t border-[#DFE6E1] bg-white/95 px-4 py-3 sm:grid-cols-3 xl:hidden">
+            {navigation.map(({ label, icon: Icon, href }) => (
+              <NavLink key={href} to={href} end={href === ROUTES.DASHBOARD} onClick={() => setMenuOpen(false)}
+                className={({ isActive }) => cn('flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold', isActive ? 'bg-[#E1ECE5]' : 'hover:bg-[#EEF4F0]')}>
+                <Icon className="h-4 w-4" />{label}
+              </NavLink>
+            ))}
+          </nav>
+        )}
       </header>
-
-      {/* Main Content Area */}
-      <main className="md:ml-64 pb-20 md:pb-8">
-        <div className="p-4 sm:p-6 lg:p-8">
-          <Outlet />
-        </div>
+      <main className="w-full p-4 sm:p-6 lg:p-8">
+        <Outlet />
       </main>
-
-      {/* Mobile Bottom Navigation */}
-      <MobileNav />
-
-      {/* Persistent Floating Rounded Sarkar AI Assistant (Chat from anywhere) */}
       <FloatingAssistantModal />
-    </div>);
+    </div>
+  );
 }

@@ -53,7 +53,7 @@ export default function ServicesPage() {
           <Badge className="bg-[#0d9488]/10 text-[#0d9488] border-[#0d9488]/20 mb-3 font-semibold">
             Geo-Located Citizen Facilities
           </Badge>
-          <h1 className="text-3xl md:text-5xl font-bold text-[#0f1740] dark:text-white mb-4 tracking-tight">
+          <h1 className="text-3xl md:text-5xl font-bold text-[#142420] dark:text-white mb-4 tracking-tight">
             Local Government Services Locator
           </h1>
           <p className="text-base md:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
@@ -69,7 +69,7 @@ export default function ServicesPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Find government services, CSC centres, hospitals near you..."
-                className="w-full pl-12 pr-4 py-4 text-sm bg-white dark:bg-slate-800 text-[#0f1740] dark:text-white focus:outline-none"
+                className="w-full pl-12 pr-4 py-4 text-sm bg-white dark:bg-slate-800 text-[#142420] dark:text-white focus:outline-none"
               />
               {searchQuery && (
                 <button 
@@ -98,8 +98,8 @@ export default function ServicesPage() {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all border ${
                     isActive
-                      ? 'bg-[#1a2f8a] text-white border-[#1a2f8a] shadow-sm'
-                      : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-[#1a2f8a]'
+                      ? 'bg-[#173B35] text-white border-[#173B35] shadow-sm'
+                      : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-[#173B35]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -117,7 +117,7 @@ export default function ServicesPage() {
             {/* Left: Service Cards List */}
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center justify-between text-sm text-slate-500 mb-2">
-                <span>Showing <strong className="text-[#0f1740] dark:text-white">{filteredServices.length}</strong> public service locations</span>
+                <span>Showing <strong className="text-[#142420] dark:text-white">{filteredServices.length}</strong> public service locations</span>
                 <span className="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">Sorted by Proximity</span>
               </div>
 
@@ -142,7 +142,7 @@ export default function ServicesPage() {
                       key={service.id}
                       className={`p-5 transition-all cursor-pointer border-2 ${
                         isSelected 
-                          ? 'border-[#1a2f8a] shadow-md bg-blue-50/20 dark:bg-slate-800' 
+                          ? 'border-[#173B35] shadow-md bg-blue-50/20 dark:bg-slate-800' 
                           : 'border-transparent hover:border-slate-300 dark:hover:border-slate-700'
                       }`}
                       onClick={() => setSelectedServiceId(service.id)}
@@ -174,7 +174,7 @@ export default function ServicesPage() {
                         </button>
                       </div>
 
-                      <h3 className="text-lg font-bold text-[#0f1740] dark:text-white mb-1.5">
+                      <h3 className="text-lg font-bold text-[#142420] dark:text-white mb-1.5">
                         {service.name}
                       </h3>
 
@@ -242,10 +242,10 @@ export default function ServicesPage() {
                   {/* Citizen Marker */}
                   <div className="absolute top-[45%] left-[38%] transform -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center">
                     <div className="w-5 h-5 rounded-full bg-blue-600 border-2 border-white shadow-lg animate-ping absolute"></div>
-                    <div className="w-5 h-5 rounded-full bg-[#1a2f8a] border-2 border-white shadow-lg relative flex items-center justify-center text-white text-[9px] font-bold">
+                    <div className="w-5 h-5 rounded-full bg-[#173B35] border-2 border-white shadow-lg relative flex items-center justify-center text-white text-[9px] font-bold">
                       📍
                     </div>
-                    <span className="bg-[#0f1740] text-white text-[10px] px-1.5 py-0.5 rounded shadow mt-1 font-semibold">
+                    <span className="bg-[#12312B] text-white text-[10px] px-1.5 py-0.5 rounded shadow mt-1 font-semibold">
                       You are here
                     </span>
                   </div>
@@ -284,20 +284,20 @@ export default function ServicesPage() {
                   <div className="absolute bottom-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">
                     Interactive Civic Map Preview
                   </div>
-                  <div className="absolute top-3 right-3 bg-[#0f1740] text-white px-2.5 py-1 rounded text-[10px] font-bold">
+                  <div className="absolute top-3 right-3 bg-[#12312B] text-white px-2.5 py-1 rounded text-[10px] font-bold">
                     GPS Active (Demo)
                   </div>
                 </div>
 
                 {/* Selected Service Spotlight Detail Card */}
                 {activeService && (
-                  <Card className="p-6 bg-white dark:bg-slate-800 border-2 border-[#1a2f8a]/20 shadow-md space-y-4">
+                  <Card className="p-6 bg-white dark:bg-slate-800 border-2 border-[#173B35]/20 shadow-md space-y-4">
                     <div className="flex items-start justify-between">
                       <div>
                         <Badge className="bg-teal-50 text-teal-700 border-teal-200 text-xs mb-1">
                           {activeService.category.replace('_', ' ').toUpperCase()}
                         </Badge>
-                        <h4 className="font-bold text-lg text-[#0f1740] dark:text-white">
+                        <h4 className="font-bold text-lg text-[#142420] dark:text-white">
                           {activeService.name}
                         </h4>
                       </div>
@@ -308,22 +308,22 @@ export default function ServicesPage() {
 
                     <div className="text-xs text-slate-600 dark:text-slate-300 space-y-2">
                       <p className="flex items-start gap-2">
-                        <MapPin className="w-4 h-4 text-[#1a2f8a] shrink-0 mt-0.5" />
+                        <MapPin className="w-4 h-4 text-[#173B35] shrink-0 mt-0.5" />
                         <span>{activeService.address}</span>
                       </p>
                       <p className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-[#1a2f8a] shrink-0" />
+                        <Clock className="w-4 h-4 text-[#173B35] shrink-0" />
                         <span>{activeService.timing || (activeService as any).openingHours || 'Mon-Sat 9:00 AM - 6:00 PM'}</span>
                       </p>
                       <p className="flex items-center gap-2">
-                        <Phone className="w-4 h-4 text-[#1a2f8a] shrink-0" />
+                        <Phone className="w-4 h-4 text-[#173B35] shrink-0" />
                         <span className="font-mono">{activeService.phone}</span>
                       </p>
                     </div>
 
                     <div className="pt-2 flex gap-3">
                       <Button
-                        className="flex-1 bg-[#1a2f8a] hover:bg-[#0f1740] text-white text-xs gap-2"
+                        className="flex-1 bg-[#173B35] hover:bg-[#12312B] text-white text-xs gap-2"
                         onClick={() => window.open(activeService.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(activeService.name + ' ' + activeService.address)}`, '_blank')}
                       >
                         <Navigation className="w-4 h-4" />

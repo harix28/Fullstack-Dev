@@ -39,7 +39,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
               'w-full appearance-none rounded-lg border px-3 py-2 pr-10 text-sm text-[#1e293b] bg-white transition-colors duration-200 focus:outline-none focus:ring-2',
               error
                 ? 'border-red-500 ring-red-500/20 focus:border-red-500'
-                : 'border-[#e2e8f0] focus:border-[#1a2f8a] focus:ring-[#1a2f8a]/20'
+                : 'border-[#e2e8f0] focus:border-[#173B35] focus:ring-[#1a2f8a]/20'
             )}
             {...props}
           >

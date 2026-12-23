@@ -79,10 +79,10 @@ export default function HowItWorksPage() {
         {/* Header Hero */}
         <section className="bg-gradient-to-b from-blue-50/70 via-white to-[#f8f9fc] dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 py-16 md:py-20 border-b border-slate-200 dark:border-slate-800">
           <div className="max-w-5xl mx-auto px-4 text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/70 dark:bg-blue-950/60 text-[#1a2f8a] dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-5 border border-blue-200/60 dark:border-blue-800/60">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/70 dark:bg-blue-950/60 text-[#173B35] dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-5 border border-blue-200/60 dark:border-blue-800/60">
               <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" /> Platform Architecture & User Journey
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-[#0f1740] dark:text-white tracking-tight leading-tight mb-5">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-[#142420] dark:text-white tracking-tight leading-tight mb-5">
               How <span className="text-[#0d9488]">GovConnect</span> Empowers Every Citizen
             </h1>
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
@@ -108,7 +108,7 @@ export default function HowItWorksPage() {
                       <div className={`w-24 h-24 rounded-2xl ${s.color} text-white flex items-center justify-center shadow-xl`}>
                         <Icon className="w-12 h-12" />
                       </div>
-                      <div className="absolute -top-3 -left-3 w-11 h-11 rounded-xl bg-[#0f1740] dark:bg-blue-600 text-white flex items-center justify-center font-black text-base shadow-md">
+                      <div className="absolute -top-3 -left-3 w-11 h-11 rounded-xl bg-[#12312B] dark:bg-blue-600 text-white flex items-center justify-center font-black text-base shadow-md">
                         {s.step}
                       </div>
                     </div>
@@ -119,7 +119,7 @@ export default function HowItWorksPage() {
                     <div className="inline-block text-xs font-bold text-[#0d9488] uppercase tracking-wider">
                       {s.subtitle}
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f1740] dark:text-white tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#142420] dark:text-white tracking-tight">
                       {s.title}
                     </h2>
                     <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-xs sm:text-sm">

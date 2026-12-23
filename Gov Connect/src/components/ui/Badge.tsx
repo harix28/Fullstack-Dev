@@ -14,18 +14,18 @@ export const Badge: React.FC<BadgeProps> = ({
   children,
   className,
 }) => {
-  const baseStyles = 'inline-flex items-center rounded-full font-medium';
+  const baseStyles = 'inline-flex items-center rounded-full font-medium tracking-tight';
   
   const variants = {
-    default: 'bg-gray-100 text-gray-700',
-    success: 'bg-green-100 text-green-700',
-    warning: 'bg-amber-100 text-amber-700',
-    error: 'bg-red-100 text-red-700',
-    info: 'bg-blue-100 text-blue-700',
-    new: 'bg-[#ccfbf1] text-[#0f766e]',
-    primary: 'bg-[#e0eaff] text-[#1a2f8a]',
-    secondary: 'bg-[#ccfbf1] text-[#0d9488]',
-    outline: 'border border-[#cbd5e1] text-[#475569] bg-white',
+    default: 'bg-[#EEF4F0] text-[#142420] border border-[#DFE6E1]/60',
+    success: 'bg-emerald-50 text-emerald-800 border border-emerald-200/60',
+    warning: 'bg-amber-50 text-amber-900 border border-amber-200/70',
+    error: 'bg-red-50 text-red-800 border border-red-200/60',
+    info: 'bg-[#EEF4F0] text-[#173B35] border border-[#DFE6E1]',
+    new: 'bg-[#FEF3C7] text-[#92400E] border border-amber-300/80',
+    primary: 'bg-[#173B35] text-white shadow-2xs',
+    secondary: 'bg-[#2D6A56] text-white shadow-2xs',
+    outline: 'border border-[#DFE6E1] text-[#173B35] bg-white',
   };
 
   const sizes = {

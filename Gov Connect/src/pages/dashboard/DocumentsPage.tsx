@@ -289,7 +289,7 @@ export default function DocumentsPage() {
               className={cn(
                 "flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer",
                 activeCategory === 'all' 
-                  ? "bg-[#1a2f8a] text-white shadow-xs" 
+                  ? "bg-[#173B35] text-white shadow-xs" 
                   : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
               )}
             >
@@ -309,7 +309,7 @@ export default function DocumentsPage() {
                   className={cn(
                     "flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer",
                     isActive 
-                      ? "bg-[#1a2f8a] text-white shadow-xs" 
+                      ? "bg-[#173B35] text-white shadow-xs" 
                       : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
                   )}
                 >
@@ -334,7 +334,7 @@ export default function DocumentsPage() {
               title="No documents in this category"
               description="Upload your document or adjust filters to view items in your vault."
               action={
-                <Button onClick={() => setUploadModalOpen(true)} className="bg-[#1a2f8a] text-white">
+                <Button onClick={() => setUploadModalOpen(true)} className="bg-[#173B35] text-white">
                   <UploadCloud className="w-4 h-4 mr-2" /> Upload Document
                 </Button>
               }
@@ -347,7 +347,7 @@ export default function DocumentsPage() {
                   <Card key={doc.id} className="p-5 flex flex-col justify-between hover:shadow-lg transition-all duration-200 border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 group">
                     <div>
                       <div className="flex justify-between items-start mb-3">
-                        <div className="p-3 bg-blue-50 dark:bg-blue-950/50 rounded-2xl text-[#1a2f8a] dark:text-blue-300 group-hover:scale-105 transition-transform">
+                        <div className="p-3 bg-blue-50 dark:bg-blue-950/50 rounded-2xl text-[#173B35] dark:text-blue-300 group-hover:scale-105 transition-transform">
                           <FileText className="w-6 h-6" />
                         </div>
 
@@ -366,7 +366,7 @@ export default function DocumentsPage() {
                         </div>
                       </div>
 
-                      <h3 className="font-extrabold text-[#0f1740] dark:text-white text-sm mb-1 line-clamp-1 group-hover:text-[#1a2f8a] dark:group-hover:text-blue-400 transition-colors" title={doc.name}>
+                      <h3 className="font-extrabold text-[#142420] dark:text-white text-sm mb-1 line-clamp-1 group-hover:text-[#173B35] dark:group-hover:text-blue-400 transition-colors" title={doc.name}>
                         {doc.name}
                       </h3>
 
@@ -399,14 +399,14 @@ export default function DocumentsPage() {
                       <div className="flex items-center gap-1">
                         <button 
                           onClick={() => { setSelectedDoc(doc); setPreviewModalOpen(true); }}
-                          className="p-1.5 text-slate-500 hover:text-[#1a2f8a] hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer"
+                          className="p-1.5 text-slate-500 hover:text-[#173B35] hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer"
                           title="Preview Document"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
                         <button 
                           onClick={() => handleMockDownload(doc)}
-                          className="p-1.5 text-slate-500 hover:text-[#1a2f8a] hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer"
+                          className="p-1.5 text-slate-500 hover:text-[#173B35] hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer"
                           title="Download Copy"
                         >
                           <Download className="w-4 h-4" />
@@ -456,8 +456,8 @@ export default function DocumentsPage() {
                 }
               }} 
             />
-            <UploadCloud className="w-10 h-10 text-[#1a2f8a] mx-auto mb-2" />
-            <p className="font-bold text-[#0f1740] dark:text-white">
+            <UploadCloud className="w-10 h-10 text-[#173B35] mx-auto mb-2" />
+            <p className="font-bold text-[#142420] dark:text-white">
               Drag & Drop file here, or click to browse
             </p>
             <p className="text-xs text-slate-400 mt-1">
@@ -466,7 +466,7 @@ export default function DocumentsPage() {
 
             {selectedFile && (
               <div className="mt-3 p-2.5 bg-blue-50 dark:bg-slate-700 rounded-xl flex items-center justify-between text-xs">
-                <span className="font-bold text-[#1a2f8a] dark:text-blue-300 truncate max-w-[200px]">
+                <span className="font-bold text-[#173B35] dark:text-blue-300 truncate max-w-[200px]">
                   {selectedFile.name} ({formatFileSize(selectedFile.size)})
                 </span>
                 <button 
@@ -529,7 +529,7 @@ export default function DocumentsPage() {
                 <span>{uploadProgress}%</span>
               </div>
               <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2 overflow-hidden">
-                <div className="bg-[#1a2f8a] h-full rounded-full transition-all duration-150" style={{ width: `${uploadProgress}%` }} />
+                <div className="bg-[#173B35] h-full rounded-full transition-all duration-150" style={{ width: `${uploadProgress}%` }} />
               </div>
             </div>
           )}
@@ -540,7 +540,7 @@ export default function DocumentsPage() {
             </Button>
             <Button 
               size="sm" 
-              className="bg-[#1a2f8a] hover:bg-[#0f1740] text-white font-bold" 
+              className="bg-[#173B35] hover:bg-[#12312B] text-white font-bold" 
               onClick={handleUploadSubmit} 
               disabled={isUploading || (!uploadName.trim() && !selectedFile)}
             >
@@ -556,7 +556,7 @@ export default function DocumentsPage() {
           <div className="space-y-4 font-sans">
             <div className="flex justify-between items-center pb-2 border-b">
               <div>
-                <h3 className="font-bold text-[#0f1740] dark:text-white text-base">{selectedDoc.name}</h3>
+                <h3 className="font-bold text-[#142420] dark:text-white text-base">{selectedDoc.name}</h3>
                 <p className="text-xs text-slate-400">Category: {selectedDoc.category.toUpperCase()} • Uploaded: {formatDate(selectedDoc.uploadDate)}</p>
               </div>
               <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold">
@@ -565,10 +565,10 @@ export default function DocumentsPage() {
             </div>
 
             <div className="bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center text-center space-y-2">
-              <FileText className="w-12 h-12 text-[#1a2f8a]" />
+              <FileText className="w-12 h-12 text-[#173B35]" />
               <p className="font-bold text-sm text-slate-800 dark:text-slate-100">{selectedDoc.name}</p>
               <p className="text-xs text-slate-500">
-                Digital Signature Checksum: <span className="font-mono text-[#1a2f8a] dark:text-teal-300 font-bold">SHA256-VLT-{selectedDoc.id.toUpperCase()}</span>
+                Digital Signature Checksum: <span className="font-mono text-[#173B35] dark:text-teal-300 font-bold">SHA256-VLT-{selectedDoc.id.toUpperCase()}</span>
               </p>
             </div>
 

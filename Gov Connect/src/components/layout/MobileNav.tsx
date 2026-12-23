@@ -58,7 +58,7 @@ export default function MobileNav() {
       )}>
         <div className="p-4">
           <div className="flex justify-between items-center mb-4 pb-2 border-b border-gray-100">
-            <h3 className="font-semibold text-[#0f1740]">More Options</h3>
+            <h3 className="font-semibold text-[#142420]">More Options</h3>
             <button onClick={() => setDrawerOpen(false)} className="p-1 text-gray-500 hover:text-gray-700">
               <X className="h-5 w-5" />
             </button>
@@ -101,7 +101,7 @@ export default function MobileNav() {
               className={({ isActive }) =>
                 cn(
                   'flex flex-col items-center gap-0.5 flex-1 p-1',
-                  isActive ? 'text-[#1a2f8a]' : 'text-[#94a3b8]'
+                  isActive ? 'text-[#173B35]' : 'text-[#94a3b8]'
                 )
               }
             >
@@ -115,7 +115,7 @@ export default function MobileNav() {
           onClick={() => setDrawerOpen(!drawerOpen)}
           className={cn(
             'flex flex-col items-center gap-0.5 flex-1 p-1',
-            drawerOpen ? 'text-[#1a2f8a]' : 'text-[#94a3b8]'
+            drawerOpen ? 'text-[#173B35]' : 'text-[#94a3b8]'
           )}
         >
           <MoreHorizontal className="h-6 w-6" />

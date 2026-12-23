@@ -264,7 +264,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
         {/* Footer info */}
         <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs text-slate-500">
           <span>Navigate with arrow keys or mouse click</span>
-          <span className="text-[#1a2f8a] font-medium">GovConnect Unified Search</span>
+          <span className="text-[#173B35] font-medium">GovConnect Unified Search</span>
         </div>
       </div>
     </div>

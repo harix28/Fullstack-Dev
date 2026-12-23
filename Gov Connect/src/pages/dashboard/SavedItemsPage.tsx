@@ -31,7 +31,7 @@ export default function SavedItemsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-[#0f1740] dark:text-white">
+          <h1 className="text-2xl md:text-3xl font-bold text-[#142420] dark:text-white">
             Saved & Bookmarked Items
           </h1>
           <p className="text-slate-600 dark:text-slate-400 text-sm">
@@ -46,7 +46,7 @@ export default function SavedItemsPage() {
           onClick={() => setActiveTab('schemes')}
           className={`flex items-center gap-2 pb-3 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'schemes'
-              ? 'border-[#1a2f8a] text-[#1a2f8a] dark:text-blue-400 dark:border-blue-400'
+              ? 'border-[#173B35] text-[#173B35] dark:text-blue-400 dark:border-blue-400'
               : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
           }`}
         >
@@ -61,7 +61,7 @@ export default function SavedItemsPage() {
           onClick={() => setActiveTab('jobs')}
           className={`flex items-center gap-2 pb-3 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'jobs'
-              ? 'border-[#1a2f8a] text-[#1a2f8a] dark:text-blue-400 dark:border-blue-400'
+              ? 'border-[#173B35] text-[#173B35] dark:text-blue-400 dark:border-blue-400'
               : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
           }`}
         >
@@ -76,7 +76,7 @@ export default function SavedItemsPage() {
           onClick={() => setActiveTab('services')}
           className={`flex items-center gap-2 pb-3 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'services'
-              ? 'border-[#1a2f8a] text-[#1a2f8a] dark:text-blue-400 dark:border-blue-400'
+              ? 'border-[#173B35] text-[#173B35] dark:text-blue-400 dark:border-blue-400'
               : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
           }`}
         >
@@ -97,7 +97,7 @@ export default function SavedItemsPage() {
               title="No saved schemes yet"
               description="Browse government schemes matching your profile and bookmark the ones you wish to apply for."
               action={
-                <Button asChild className="bg-[#1a2f8a] hover:bg-[#0f1740]">
+                <Button asChild className="bg-[#173B35] hover:bg-[#12312B]">
                   <Link to={ROUTES.SCHEMES}>Explore Schemes</Link>
                 </Button>
               }
@@ -114,7 +114,7 @@ export default function SavedItemsPage() {
                       <MatchBadge matchPercentage={scheme.matchPercentage || 85} />
                     </div>
 
-                    <h3 className="font-bold text-[#0f1740] dark:text-white text-base mb-2 line-clamp-2">
+                    <h3 className="font-bold text-[#142420] dark:text-white text-base mb-2 line-clamp-2">
                       {scheme.title}
                     </h3>
                     <p className="text-slate-600 dark:text-slate-400 text-xs mb-4 line-clamp-2">
@@ -165,7 +165,7 @@ export default function SavedItemsPage() {
               title="No bookmarked jobs"
               description="Discover SSC, Banking, Railways, and state government jobs matching your qualification."
               action={
-                <Button asChild className="bg-[#1a2f8a] hover:bg-[#0f1740]">
+                <Button asChild className="bg-[#173B35] hover:bg-[#12312B]">
                   <Link to={ROUTES.JOBS}>Find Govt Jobs</Link>
                 </Button>
               }
@@ -177,11 +177,11 @@ export default function SavedItemsPage() {
                   <div>
                     <div className="flex justify-between items-start mb-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-[#1a2f8a]/10 dark:bg-[#1a2f8a]/30 text-[#1a2f8a] dark:text-blue-300 flex items-center justify-center font-bold text-xs">
+                        <div className="w-10 h-10 rounded-lg bg-[#173B35]/10 dark:bg-[#173B35]/30 text-[#173B35] dark:text-blue-300 flex items-center justify-center font-bold text-xs">
                           {job.organization.slice(0, 3).toUpperCase()}
                         </div>
                         <div>
-                          <h3 className="font-bold text-[#0f1740] dark:text-white text-base">{job.title}</h3>
+                          <h3 className="font-bold text-[#142420] dark:text-white text-base">{job.title}</h3>
                           <p className="text-xs text-slate-500 dark:text-slate-400">{job.organization} • {job.location}</p>
                         </div>
                       </div>
@@ -208,7 +208,7 @@ export default function SavedItemsPage() {
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
-                      <Button size="sm" asChild className="bg-[#1a2f8a] hover:bg-[#0f1740]">
+                      <Button size="sm" asChild className="bg-[#173B35] hover:bg-[#12312B]">
                         <Link to={`/dashboard/jobs/${job.id}`}>View Details</Link>
                       </Button>
                     </div>
@@ -228,7 +228,7 @@ export default function SavedItemsPage() {
               title="No saved civic services"
               description="Bookmark nearby hospitals, police stations, CSC centres, and municipal offices for one-click access."
               action={
-                <Button asChild className="bg-[#1a2f8a] hover:bg-[#0f1740]">
+                <Button asChild className="bg-[#173B35] hover:bg-[#12312B]">
                   <Link to={ROUTES.SERVICES}>Locate Services</Link>
                 </Button>
               }
@@ -247,7 +247,7 @@ export default function SavedItemsPage() {
                       </span>
                     </div>
 
-                    <h3 className="font-bold text-[#0f1740] dark:text-white text-base mb-1">
+                    <h3 className="font-bold text-[#142420] dark:text-white text-base mb-1">
                       {service.name}
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mb-3 flex items-start gap-1">

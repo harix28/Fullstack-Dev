@@ -51,7 +51,7 @@ export const DemoSwitcher: React.FC = () => {
       >
         <Sparkles className="w-3.5 h-3.5 text-amber-600 animate-pulse" />
         <span className="hidden sm:inline">Demo Persona:</span>
-        <span className="font-bold text-[#1a2f8a] dark:text-teal-400">{user?.name || 'Citizen'}</span>
+        <span className="font-bold text-[#173B35] dark:text-teal-400">{user?.name || 'Citizen'}</span>
         <ChevronDown className="w-3 h-3 text-slate-400" />
       </button>
 
@@ -86,7 +86,7 @@ export const DemoSwitcher: React.FC = () => {
                         <span className="font-bold text-sm text-slate-900 dark:text-white">{p.name}</span>
                         {isCurrent && <Check className="w-3.5 h-3.5 text-blue-600" />}
                       </div>
-                      <p className="text-xs text-[#1a2f8a] dark:text-teal-400 font-medium">{p.role}</p>
+                      <p className="text-xs text-[#173B35] dark:text-teal-400 font-medium">{p.role}</p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">{p.desc}</p>
                     </div>
                   </button>

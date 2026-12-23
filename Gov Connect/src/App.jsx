@@ -6,9 +6,11 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import { SavedProvider } from '@/context/SavedContext';
 import { ToastProvider } from '@/components/ui/Toast';
 import DashboardLayout from '@/components/layout/DashboardLayout';
+import PublicAssistantPage from '@/pages/public/PublicAssistantPage';
+import PublicDraftPage from '@/pages/public/PublicDraftPage';
+import DemoProfilePage from '@/pages/public/DemoProfilePage';
 // Public pages
 import LandingPage from '@/pages/public/LandingPage';
-import DemoProfilePage from '@/pages/public/DemoProfilePage';
 import ServicesPage from '@/pages/public/ServicesPage';
 // Auth pages
 import LoginPage from '@/pages/auth/LoginPage';
@@ -30,12 +32,14 @@ import SavedItemsPage from '@/pages/dashboard/SavedItemsPage';
 import NotificationsPage from '@/pages/dashboard/NotificationsPage';
 import SettingsPage from '@/pages/dashboard/SettingsPage';
 // Loading fallback
-const PageLoader = () => (<div className="min-h-screen flex items-center justify-center bg-[#F5EBE0]">
+const PageLoader = () => (
+  <div className="min-h-screen flex items-center justify-center bg-[#F6F8F6]">
     <div className="flex flex-col items-center gap-4">
-      <div className="w-10 h-10 border-4 border-[#59463B] border-t-transparent rounded-full animate-spin"/>
-      <p className="text-[#7D6E63] text-sm font-medium">Loading GovConnect...</p>
+      <div className="w-10 h-10 border-4 border-[#173B35] border-t-transparent rounded-full animate-spin" />
+      <p className="text-[#52665E] text-sm font-semibold tracking-wide">Loading GovConnect...</p>
     </div>
-  </div>);
+  </div>
+);
 // Protected route wrapper
 function ProtectedRoute() {
     const { isAuthenticated, isLoading } = useAuth();
@@ -59,6 +63,8 @@ function AppRoutes() {
       {/* ── Public Single Landing Page (Consolidated intro, motive, services, about) ── */}
       <Route path="/" element={<LandingPage />}/>
       <Route path="/demo-profile" element={<DemoProfilePage />}/>
+      <Route path="/ask-sarkar" element={<PublicAssistantPage />}/>
+      <Route path="/ask-sarkar/draft" element={<PublicDraftPage />}/>
       <Route path="/about" element={<Navigate to="/" replace/>}/>
       <Route path="/how-it-works" element={<Navigate to="/" replace/>}/>
       <Route path="/contact" element={<Navigate to="/" replace/>}/>
@@ -109,7 +115,6 @@ function AppRoutes() {
 
           {/* Ask Sarkar AI Assistant */}
           <Route path="/dashboard/assistant" element={<AssistantPage />}/>
-          <Route path="/ask-sarkar" element={<AssistantPage />}/>
 
           {/* Saved Items */}
           <Route path="/dashboard/saved" element={<SavedItemsPage />}/>
@@ -130,20 +135,20 @@ function AppRoutes() {
       </Route>
 
       {/* ── 404 Fallback ── */}
-      <Route path="*" element={<div className="min-h-screen flex items-center justify-center bg-[#F5EBE0] p-4">
+      <Route path="*" element={<div className="min-h-screen flex items-center justify-center bg-[#F6F8F6] p-4">
             <div className="text-center max-w-md">
-              <div className="w-16 h-16 bg-[#E3D5CA] text-[#59463B] rounded-2xl flex items-center justify-center mx-auto mb-4 font-extrabold text-2xl">
+              <div className="w-16 h-16 bg-[#DFE6E1] text-[#173B35] rounded-2xl flex items-center justify-center mx-auto mb-4 font-extrabold text-2xl">
                 404
               </div>
-              <h1 className="text-3xl font-bold text-[#2D231E] mb-2">Page Not Found</h1>
-              <p className="text-[#7D6E63] text-sm mb-6">
+              <h1 className="text-3xl font-bold text-[#142420] mb-2">Page Not Found</h1>
+              <p className="text-[#52665E] text-sm mb-6">
                 The page or citizen service you are looking for does not exist or has moved.
               </p>
               <div className="flex gap-3 justify-center">
-                <a href="/dashboard" className="px-5 py-2.5 bg-[#59463B] text-white rounded-lg text-sm font-semibold hover:bg-[#2D231E] transition-colors">
+                <a href="/dashboard" className="px-5 py-2.5 bg-[#173B35] text-white rounded-lg text-sm font-semibold hover:bg-[#12312B] transition-colors">
                   Go to Dashboard
                 </a>
-                <a href="/" className="px-5 py-2.5 border border-[#D6CCC2] rounded-lg text-sm font-semibold text-[#43342B] hover:bg-[#FAF7F2]">
+                <a href="/" className="px-5 py-2.5 border border-[#DFE6E1] rounded-lg text-sm font-semibold text-[#142420] hover:bg-[#F6F8F6]">
                   Home
                 </a>
               </div>

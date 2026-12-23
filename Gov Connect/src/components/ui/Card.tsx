@@ -12,11 +12,11 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
     { className, children, hover = false, padding = 'md', onClick, ...props },
     ref
   ) => {
-    const baseStyles = 'bg-white rounded-xl border border-[#e2e8f0] shadow-sm';
+    const baseStyles = 'bg-white rounded-2xl border border-[#DFE6E1] shadow-2xs';
     
     const hoverStyles = hover
-      ? 'hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer'
-      : '';
+      ? 'hover:shadow-md hover:border-[#B2C6BC] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer'
+      : 'transition-all duration-200';
 
     const paddings = {
       none: 'p-0',

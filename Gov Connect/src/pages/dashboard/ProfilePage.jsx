@@ -69,15 +69,15 @@ export default function ProfilePage() {
             variant: 'success'
         });
     };
-    return (<div className="max-w-7xl mx-auto space-y-6 font-sans">
+    return (<div className="w-full space-y-6 font-sans">
       
       {/* Top Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-[#2D231E]">
+          <h1 className="text-2xl md:text-3xl font-bold text-[#1B2C28]">
             Citizen Profile Management
           </h1>
-          <p className="text-[#6B5E55] text-sm">
+          <p className="text-[#52665E] text-sm">
             GovConnect uses this single verified profile to drive all scheme and job matching.
           </p>
         </div>
@@ -86,10 +86,10 @@ export default function ProfilePage() {
             <Button variant="outline" size="sm" onClick={() => setIsEditing(false)}>
               Cancel
             </Button>
-            <Button size="sm" onClick={handleSave} className="bg-[#59463B] hover:bg-[#2D231E] text-white gap-1.5">
+            <Button size="sm" onClick={handleSave} className="bg-[#173B35] hover:bg-[#1B2C28] text-white gap-1.5">
               <Save className="w-4 h-4"/> Save Profile
             </Button>
-          </div>) : (<Button onClick={() => setIsEditing(true)} className="bg-[#59463B] hover:bg-[#2D231E] text-white">
+          </div>) : (<Button onClick={() => setIsEditing(true)} className="bg-[#173B35] hover:bg-[#1B2C28] text-white">
             Edit Profile
           </Button>)}
       </div>
@@ -99,47 +99,47 @@ export default function ProfilePage() {
         {/* Left Sidebar Profile Summary Card */}
         <div className="lg:col-span-4 space-y-6">
           <Card className="p-6 text-center flex flex-col items-center">
-            <div className="w-24 h-24 rounded-full bg-[#59463B] text-white text-3xl font-bold flex items-center justify-center shadow-lg mb-4">
+            <div className="w-24 h-24 rounded-full bg-[#173B35] text-white text-3xl font-bold flex items-center justify-center shadow-lg mb-4">
               {formData.name.slice(0, 2).toUpperCase()}
             </div>
 
-            <h2 className="text-xl font-bold text-[#2D231E]">
+            <h2 className="text-xl font-bold text-[#1B2C28]">
               {formData.name}
             </h2>
-            <p className="text-xs text-[#7D6E63] mb-1">{formData.email}</p>
-            <Badge className="bg-[#FAF7F2] text-[#59463B] border-[#D5BDAF] text-xs mb-4">
+            <p className="text-xs text-[#687872] mb-1">{formData.email}</p>
+            <Badge className="bg-[#FAFBF9] text-[#173B35] border-[#E4A94F] text-xs mb-4">
               {formData.education} • {formData.occupation}
             </Badge>
 
             {/* Profile Completion Meter */}
-            <div className="w-full bg-[#FAF7F2] p-4 rounded-xl border border-[#E3D5CA]/50 text-left space-y-2">
+            <div className="w-full bg-[#FAFBF9] p-4 rounded-xl border border-[#DFE6E1]/50 text-left space-y-2">
               <div className="flex justify-between items-center text-xs">
-                <span className="font-semibold text-[#43342B]">Profile Completion</span>
-                <span className="font-bold text-[#A67C65]">100%</span>
+                <span className="font-semibold text-[#1B2C28]">Profile Completion</span>
+                <span className="font-bold text-[#2D6A56]">100%</span>
               </div>
-              <div className="w-full bg-[#E3D5CA] h-2 rounded-full overflow-hidden">
-                <div className="bg-[#A67C65] h-full rounded-full" style={{ width: '100%' }}/>
+              <div className="w-full bg-[#DFE6E1] h-2 rounded-full overflow-hidden">
+                <div className="bg-[#2D6A56] h-full rounded-full" style={{ width: '100%' }}/>
               </div>
-              <p className="text-[11px] text-[#8C7D73]">
+              <p className="text-[11px] text-[#82928D]">
                 Full eligibility parameters active for automated recommendation filtering.
               </p>
             </div>
 
-            <div className="w-full pt-4 mt-4 border-t border-[#E3D5CA]/50 text-xs text-left space-y-2 text-[#6B5E55]">
+            <div className="w-full pt-4 mt-4 border-t border-[#DFE6E1]/50 text-xs text-left space-y-2 text-[#52665E]">
               <p className="flex items-center justify-between">
-                <span className="text-[#8C7D73]">Citizen Age:</span>
+                <span className="text-[#82928D]">Citizen Age:</span>
                 <strong>{formData.age} yrs</strong>
               </p>
               <p className="flex items-center justify-between">
-                <span className="text-[#8C7D73]">Domicile:</span>
+                <span className="text-[#82928D]">Domicile:</span>
                 <strong>{formData.district}, {formData.state}</strong>
               </p>
               <p className="flex items-center justify-between">
-                <span className="text-[#8C7D73]">Category / Quota:</span>
+                <span className="text-[#82928D]">Category / Quota:</span>
                 <strong>{formData.category}</strong>
               </p>
               <p className="flex items-center justify-between">
-                <span className="text-[#8C7D73]">Disability Status:</span>
+                <span className="text-[#82928D]">Disability Status:</span>
                 <strong>{formData.hasDisability ? 'Yes (Divyangjan)' : 'None'}</strong>
               </p>
             </div>
@@ -161,30 +161,30 @@ export default function ProfilePage() {
               <TabsContent value="personal" className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#43342B] mb-1">Full Name</label>
-                    <input type="text" disabled={!isEditing} value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAF7F2] disabled:opacity-75"/>
+                    <label className="block text-xs font-semibold text-[#1B2C28] mb-1">Full Name</label>
+                    <input type="text" disabled={!isEditing} value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAFBF9] disabled:opacity-75"/>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#43342B] mb-1">Email Address</label>
-                    <input type="email" disabled={!isEditing} value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAF7F2] disabled:opacity-75"/>
+                    <label className="block text-xs font-semibold text-[#1B2C28] mb-1">Email Address</label>
+                    <input type="email" disabled={!isEditing} value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAFBF9] disabled:opacity-75"/>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#43342B] mb-1">Mobile Number</label>
-                    <input type="tel" disabled={!isEditing} value={formData.mobile} onChange={e => setFormData({ ...formData, mobile: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAF7F2] disabled:opacity-75"/>
+                    <label className="block text-xs font-semibold text-[#1B2C28] mb-1">Mobile Number</label>
+                    <input type="tel" disabled={!isEditing} value={formData.mobile} onChange={e => setFormData({ ...formData, mobile: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAFBF9] disabled:opacity-75"/>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#43342B] mb-1">Age</label>
-                    <input type="number" disabled={!isEditing} value={formData.age} onChange={e => setFormData({ ...formData, age: Number(e.target.value) })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAF7F2] disabled:opacity-75"/>
+                    <label className="block text-xs font-semibold text-[#1B2C28] mb-1">Age</label>
+                    <input type="number" disabled={!isEditing} value={formData.age} onChange={e => setFormData({ ...formData, age: Number(e.target.value) })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAFBF9] disabled:opacity-75"/>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#43342B] mb-1">State / UT</label>
-                    <select disabled={!isEditing} value={formData.state} onChange={e => setFormData({ ...formData, state: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAF7F2] disabled:opacity-75">
+                    <label className="block text-xs font-semibold text-[#1B2C28] mb-1">State / UT</label>
+                    <select disabled={!isEditing} value={formData.state} onChange={e => setFormData({ ...formData, state: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAFBF9] disabled:opacity-75">
                       {INDIAN_STATES.map(s => <option key={s} value={s}>{s}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#43342B] mb-1">District</label>
-                    <input type="text" disabled={!isEditing} value={formData.district} onChange={e => setFormData({ ...formData, district: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAF7F2] disabled:opacity-75"/>
+                    <label className="block text-xs font-semibold text-[#1B2C28] mb-1">District</label>
+                    <input type="text" disabled={!isEditing} value={formData.district} onChange={e => setFormData({ ...formData, district: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAFBF9] disabled:opacity-75"/>
                   </div>
                 </div>
               </TabsContent>
@@ -193,8 +193,8 @@ export default function ProfilePage() {
               <TabsContent value="education" className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#43342B] mb-1">Highest Education Level</label>
-                    <select disabled={!isEditing} value={formData.education} onChange={e => setFormData({ ...formData, education: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAF7F2] disabled:opacity-75">
+                    <label className="block text-xs font-semibold text-[#1B2C28] mb-1">Highest Education Level</label>
+                    <select disabled={!isEditing} value={formData.education} onChange={e => setFormData({ ...formData, education: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAFBF9] disabled:opacity-75">
                       <option value="10th Pass">10th Pass</option>
                       <option value="12th Pass">12th Pass</option>
                       <option value="Diploma">Diploma / ITI</option>
@@ -204,12 +204,12 @@ export default function ProfilePage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#43342B] mb-1">Occupation</label>
-                    <input type="text" disabled={!isEditing} value={formData.occupation} onChange={e => setFormData({ ...formData, occupation: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAF7F2] disabled:opacity-75"/>
+                    <label className="block text-xs font-semibold text-[#1B2C28] mb-1">Occupation</label>
+                    <input type="text" disabled={!isEditing} value={formData.occupation} onChange={e => setFormData({ ...formData, occupation: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAFBF9] disabled:opacity-75"/>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#43342B] mb-1">Employment Status</label>
-                    <select disabled={!isEditing} value={formData.employmentStatus} onChange={e => setFormData({ ...formData, employmentStatus: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAF7F2] disabled:opacity-75">
+                    <label className="block text-xs font-semibold text-[#1B2C28] mb-1">Employment Status</label>
+                    <select disabled={!isEditing} value={formData.employmentStatus} onChange={e => setFormData({ ...formData, employmentStatus: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAFBF9] disabled:opacity-75">
                       <option value="Student">Student</option>
                       <option value="Employed (Private)">Employed (Private)</option>
                       <option value="Employed (Govt)">Employed (Govt)</option>
@@ -223,18 +223,18 @@ export default function ProfilePage() {
               {/* Tab 3: Skills */}
               <TabsContent value="skills" className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#43342B] mb-2">
+                  <label className="block text-xs font-semibold text-[#1B2C28] mb-2">
                     Current Skills for Job Matching:
                   </label>
                   <div className="flex flex-wrap gap-2 mb-4">
-                    {formData.skills.map(skill => (<span key={skill} className="flex items-center gap-1.5 px-3 py-1 bg-[#FAF7F2] text-[#59463B] text-xs rounded-lg font-medium border border-[#D5BDAF]">
+                    {formData.skills.map(skill => (<span key={skill} className="flex items-center gap-1.5 px-3 py-1 bg-[#FAFBF9] text-[#173B35] text-xs rounded-lg font-medium border border-[#E4A94F]">
                         {skill}
                         {isEditing && (<button onClick={() => handleRemoveSkill(skill)} className="text-red-500 font-bold ml-1">×</button>)}
                       </span>))}
                   </div>
 
                   {isEditing && (<div className="flex gap-2 max-w-sm">
-                      <input type="text" value={skillInput} onChange={e => setSkillInput(e.target.value)} placeholder="Add skill (e.g. Cloud, Docker, Accounting)..." className="flex-1 p-2 border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#59463B]"/>
+                      <input type="text" value={skillInput} onChange={e => setSkillInput(e.target.value)} placeholder="Add skill (e.g. Cloud, Docker, Accounting)..." className="flex-1 p-2 border rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#173B35]"/>
                       <Button size="sm" type="button" onClick={handleAddSkill} variant="outline" className="text-xs">
                         Add
                       </Button>
@@ -246,8 +246,8 @@ export default function ProfilePage() {
               <TabsContent value="socio" className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#43342B] mb-1">Reservation Category</label>
-                    <select disabled={!isEditing} value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAF7F2] disabled:opacity-75">
+                    <label className="block text-xs font-semibold text-[#1B2C28] mb-1">Reservation Category</label>
+                    <select disabled={!isEditing} value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAFBF9] disabled:opacity-75">
                       <option value="General">General</option>
                       <option value="OBC">OBC</option>
                       <option value="SC">SC</option>
@@ -256,8 +256,8 @@ export default function ProfilePage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#43342B] mb-1">Annual Family Income (₹)</label>
-                    <input type="number" disabled={!isEditing} value={formData.annualIncome} onChange={e => setFormData({ ...formData, annualIncome: Number(e.target.value) })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAF7F2] disabled:opacity-75"/>
+                    <label className="block text-xs font-semibold text-[#1B2C28] mb-1">Annual Family Income (₹)</label>
+                    <input type="number" disabled={!isEditing} value={formData.annualIncome} onChange={e => setFormData({ ...formData, annualIncome: Number(e.target.value) })} className="w-full p-2.5 border rounded-lg text-xs bg-[#FAFBF9] disabled:opacity-75"/>
                   </div>
                 </div>
               </TabsContent>

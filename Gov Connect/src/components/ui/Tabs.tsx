@@ -80,7 +80,7 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = ({
       className={cn(
         'px-4 py-2.5 text-sm font-medium border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a2f8a]/40',
         isActive
-          ? 'border-[#1a2f8a] text-[#1a2f8a]'
+          ? 'border-[#173B35] text-[#173B35]'
           : 'border-transparent text-[#64748b] hover:text-[#1e293b]',
         className
       )}

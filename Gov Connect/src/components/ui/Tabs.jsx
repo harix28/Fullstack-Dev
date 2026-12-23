@@ -20,7 +20,7 @@ export const Tabs = ({ defaultValue = '', value, onChange, onValueChange, childr
     </TabsContext.Provider>);
 };
 export const TabsList = ({ children, className, }) => {
-    return (<div className={cn('flex gap-0 border-b border-[#D6CCC2] mb-6', className)}>
+    return (<div className={cn('flex gap-0 border-b border-[#DFE6E1] mb-6', className)}>
       {children}
     </div>);
 };
@@ -29,9 +29,9 @@ export const TabsTrigger = ({ value, children, className, }) => {
     if (!context)
         throw new Error('TabsTrigger must be used within Tabs');
     const isActive = context.activeTab === value;
-    return (<button onClick={() => context.setActiveTab(value)} className={cn('px-4 py-2.5 text-sm font-medium border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#59463B]/40', isActive
-            ? 'border-[#59463B] text-[#59463B]'
-            : 'border-transparent text-[#7D6E63] hover:text-[#2D231E]', className)}>
+    return (<button onClick={() => context.setActiveTab(value)} className={cn('px-4 py-2.5 text-sm font-medium border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173B35]/40', isActive
+            ? 'border-[#173B35] text-[#173B35]'
+            : 'border-transparent text-[#687872] hover:text-[#1B2C28]', className)}>
       {children}
     </button>);
 };

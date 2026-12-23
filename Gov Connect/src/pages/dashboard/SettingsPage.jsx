@@ -17,7 +17,7 @@ export default function SettingsPage() {
         pushNotifs: true,
         dataVisibility: true
     });
-    const Toggle = ({ checked, onChange }) => (<button type="button" role="switch" aria-checked={checked} onClick={onChange} className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${checked ? 'bg-[#59463B]' : 'bg-[#E3D5CA]'}`}>
+    const Toggle = ({ checked, onChange }) => (<button type="button" role="switch" aria-checked={checked} onClick={onChange} className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${checked ? 'bg-[#173B35]' : 'bg-[#DFE6E1]'}`}>
       <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${checked ? 'translate-x-5' : 'translate-x-0'}`}/>
     </button>);
     const handleClearSaved = (type) => {
@@ -30,31 +30,31 @@ export default function SettingsPage() {
             showToast({ title: 'Bookmarked Jobs Cleared', description: 'Your bookmarked jobs list has been emptied.', variant: 'info' });
         }
     };
-    return (<div className="max-w-4xl mx-auto space-y-8 pb-12 font-sans">
+    return (<div className="w-full space-y-8 pb-12 font-sans">
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-[#2D231E] mb-1">
+        <h1 className="text-2xl md:text-3xl font-bold text-[#1B2C28] mb-1">
           Settings & Preferences
         </h1>
-        <p className="text-[#6B5E55] text-sm">
+        <p className="text-[#52665E] text-sm">
           Customize platform appearance, security parameters, and notification alerts.
         </p>
       </div>
 
       {/* ── APPEARANCE & THEME ── */}
       <section>
-        <h2 className="text-lg font-bold text-[#2D231E] mb-3 flex items-center gap-2">
+        <h2 className="text-lg font-bold text-[#1B2C28] mb-3 flex items-center gap-2">
           <Sun className="w-5 h-5 text-amber-500"/> Platform Visual Theme
         </h2>
         <Card className="p-6 space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-[#2D231E]">Clean Civic Light UI</h3>
-              <p className="text-xs text-[#7D6E63] mt-0.5">
+              <h3 className="text-sm font-bold text-[#1B2C28]">Clean Civic Light UI</h3>
+              <p className="text-xs text-[#687872] mt-0.5">
                 High-contrast, accessible typography optimized for all screen types and e-governance standards.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#FAF7F2] text-[#59463B] border border-[#D6CCC2]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#59463B]"/> Active & Enforced
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#FAFBF9] text-[#173B35] border border-[#DFE6E1]">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#173B35]"/> Active & Enforced
             </span>
           </div>
         </Card>
@@ -62,35 +62,35 @@ export default function SettingsPage() {
 
       {/* ── LANGUAGE & LOCALIZATION (Prompt Section 32) ── */}
       <section>
-        <h2 className="text-lg font-bold text-[#2D231E] mb-3 flex items-center gap-2">
-          <Globe className="w-5 h-5 text-[#59463B]"/> Language & Localization
+        <h2 className="text-lg font-bold text-[#1B2C28] mb-3 flex items-center gap-2">
+          <Globe className="w-5 h-5 text-[#173B35]"/> Language & Localization
         </h2>
         <Card className="p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-[#2D231E]">Application Language</h3>
-              <p className="text-xs text-[#7D6E63]">Multilingual citizen support architecture.</p>
+              <h3 className="text-sm font-semibold text-[#1B2C28]">Application Language</h3>
+              <p className="text-xs text-[#687872]">Multilingual citizen support architecture.</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button onClick={() => setLanguage('en')} className={`p-3 rounded-xl border text-xs font-semibold flex items-center justify-between transition-all ${language === 'en'
-            ? 'border-[#59463B] bg-[#FAF7F2] text-[#59463B]'
-            : 'border-[#D6CCC2] text-[#6B5E55] hover:bg-[#FAF7F2]'}`}>
+            ? 'border-[#173B35] bg-[#FAFBF9] text-[#173B35]'
+            : 'border-[#DFE6E1] text-[#52665E] hover:bg-[#FAFBF9]'}`}>
               <span>English (Default)</span>
-              {language === 'en' && <CheckCircle2 className="w-4 h-4 text-[#59463B]"/>}
+              {language === 'en' && <CheckCircle2 className="w-4 h-4 text-[#173B35]"/>}
             </button>
 
             <button onClick={() => setLanguage('hi')} className={`p-3 rounded-xl border text-xs font-semibold flex items-center justify-between transition-all ${language === 'hi'
-            ? 'border-[#59463B] bg-[#FAF7F2] text-[#59463B]'
-            : 'border-[#D6CCC2] text-[#6B5E55] hover:bg-[#FAF7F2]'}`}>
+            ? 'border-[#173B35] bg-[#FAFBF9] text-[#173B35]'
+            : 'border-[#DFE6E1] text-[#52665E] hover:bg-[#FAFBF9]'}`}>
               <span>हिंदी (Hindi)</span>
-              {language === 'hi' && <CheckCircle2 className="w-4 h-4 text-[#59463B]"/>}
+              {language === 'hi' && <CheckCircle2 className="w-4 h-4 text-[#173B35]"/>}
             </button>
 
-            <div className="p-3 rounded-xl border border-dashed border-[#D6CCC2] text-[#8C7D73] text-xs font-medium flex items-center justify-between">
+            <div className="p-3 rounded-xl border border-dashed border-[#DFE6E1] text-[#82928D] text-xs font-medium flex items-center justify-between">
               <span>Hinglish (AI Ready)</span>
-              <span className="text-[10px] bg-[#EDEDE9] px-1.5 py-0.5 rounded">Prompt Mode</span>
+              <span className="text-[10px] bg-[#EEF3EF] px-1.5 py-0.5 rounded">Prompt Mode</span>
             </div>
           </div>
         </Card>
@@ -98,22 +98,22 @@ export default function SettingsPage() {
 
       {/* ── NOTIFICATIONS ── */}
       <section>
-        <h2 className="text-lg font-bold text-[#2D231E] mb-3 flex items-center gap-2">
-          <Bell className="w-5 h-5 text-[#59463B]"/> Notification Alerts
+        <h2 className="text-lg font-bold text-[#1B2C28] mb-3 flex items-center gap-2">
+          <Bell className="w-5 h-5 text-[#173B35]"/> Notification Alerts
         </h2>
         <Card className="divide-y divide-slate-100">
           <div className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-bold text-[#2D231E]">Scheme & Job Deadline Alerts</p>
-              <p className="text-xs text-[#7D6E63]">Receive alerts 7 days and 1 day prior to application last date.</p>
+              <p className="text-xs font-bold text-[#1B2C28]">Scheme & Job Deadline Alerts</p>
+              <p className="text-xs text-[#687872]">Receive alerts 7 days and 1 day prior to application last date.</p>
             </div>
             <Toggle checked={preferences.emailNotifs} onChange={() => setPreferences({ ...preferences, emailNotifs: !preferences.emailNotifs })}/>
           </div>
 
           <div className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-bold text-[#2D231E]">SMS Verification & Status Updates</p>
-              <p className="text-xs text-[#7D6E63]">Critical updates regarding your grievance drafts and vault credentials.</p>
+              <p className="text-xs font-bold text-[#1B2C28]">SMS Verification & Status Updates</p>
+              <p className="text-xs text-[#687872]">Critical updates regarding your grievance drafts and vault credentials.</p>
             </div>
             <Toggle checked={preferences.smsNotifs} onChange={() => setPreferences({ ...preferences, smsNotifs: !preferences.smsNotifs })}/>
           </div>
@@ -122,14 +122,14 @@ export default function SettingsPage() {
 
       {/* ── PRIVACY & SAVED DATA (Prompt Section 51) ── */}
       <section>
-        <h2 className="text-lg font-bold text-[#2D231E] mb-3 flex items-center gap-2">
-          <Shield className="w-5 h-5 text-[#59463B]"/> Privacy & Local Data Storage
+        <h2 className="text-lg font-bold text-[#1B2C28] mb-3 flex items-center gap-2">
+          <Shield className="w-5 h-5 text-[#173B35]"/> Privacy & Local Data Storage
         </h2>
         <Card className="divide-y divide-slate-100">
           <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-bold text-[#2D231E]">Manage Saved Collections</p>
-              <p className="text-xs text-[#7D6E63]">Clear cached bookmarks from your browser session.</p>
+              <p className="text-xs font-bold text-[#1B2C28]">Manage Saved Collections</p>
+              <p className="text-xs text-[#687872]">Clear cached bookmarks from your browser session.</p>
             </div>
             <div className="flex gap-2">
               <Button variant="outline" size="sm" onClick={() => handleClearSaved('schemes')} className="text-xs">

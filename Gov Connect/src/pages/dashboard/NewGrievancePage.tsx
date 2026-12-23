@@ -112,28 +112,28 @@ export default function NewGrievancePage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#0f1740]">File a Grievance</h1>
+        <h1 className="text-2xl font-bold text-[#142420]">File a Grievance</h1>
         <p className="text-[#64748b]">Follow the steps to draft and submit your official complaint.</p>
       </div>
 
       {/* Stepper */}
       <div className="flex items-center justify-between relative mb-12">
         <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-gray-200 -z-10 rounded-full"></div>
-        <div className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-[#1a2f8a] -z-10 rounded-full transition-all duration-300" style={{ width: `${(currentStep / (STEPS.length - 1)) * 100}%` }}></div>
+        <div className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-[#173B35] -z-10 rounded-full transition-all duration-300" style={{ width: `${(currentStep / (STEPS.length - 1)) * 100}%` }}></div>
         
         {STEPS.map((step, index) => (
           <div key={index} className="flex flex-col items-center">
             <div className={cn(
               "w-8 h-8 rounded-full flex items-center justify-center font-semibold text-sm transition-colors border-2",
-              currentStep > index ? "bg-[#1a2f8a] border-[#1a2f8a] text-white" :
-              currentStep === index ? "bg-white border-[#1a2f8a] text-[#1a2f8a]" :
+              currentStep > index ? "bg-[#173B35] border-[#173B35] text-white" :
+              currentStep === index ? "bg-white border-[#173B35] text-[#173B35]" :
               "bg-white border-gray-300 text-gray-400"
             )}>
               {currentStep > index ? <CheckCircle2 className="w-5 h-5" /> : index + 1}
             </div>
             <span className={cn(
               "absolute mt-10 text-xs font-medium whitespace-nowrap",
-              currentStep >= index ? "text-[#0f1740]" : "text-gray-400"
+              currentStep >= index ? "text-[#142420]" : "text-gray-400"
             )}>{step}</span>
           </div>
         ))}
@@ -142,7 +142,7 @@ export default function NewGrievancePage() {
       <Card className="p-6">
         {currentStep === 0 && (
           <div className="space-y-6">
-            <h2 className="text-xl font-semibold text-[#0f1740]">Describe Your Issue</h2>
+            <h2 className="text-xl font-semibold text-[#142420]">Describe Your Issue</h2>
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Issue Title <span className="text-red-500">*</span></label>
@@ -238,7 +238,7 @@ export default function NewGrievancePage() {
                           if (e.target.checked) setFormData({...formData, attachedDocs: [...formData.attachedDocs, doc.id]});
                           else setFormData({...formData, attachedDocs: formData.attachedDocs.filter(id => id !== doc.id)});
                         }}
-                        className="rounded text-[#1a2f8a] focus:ring-[#1a2f8a]"
+                        className="rounded text-[#173B35] focus:ring-[#1a2f8a]"
                       />
                       <span className="truncate">{doc.name}</span>
                     </label>
@@ -249,7 +249,7 @@ export default function NewGrievancePage() {
             <div className="flex justify-end pt-4 border-t">
               <Button 
                 onClick={simulateAnalysis} 
-                className="bg-[#1a2f8a]"
+                className="bg-[#173B35]"
                 disabled={!formData.title || !formData.description || !formData.category}
               >
                 Analyse Grievance <ArrowRight className="w-4 h-4 ml-2" />
@@ -263,17 +263,17 @@ export default function NewGrievancePage() {
             {isAnalyzing ? (
               <div className="py-12 flex flex-col items-center justify-center space-y-4">
                 <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center animate-pulse">
-                  <Bot className="w-8 h-8 text-[#1a2f8a]" />
+                  <Bot className="w-8 h-8 text-[#173B35]" />
                 </div>
-                <h3 className="text-lg font-medium text-[#0f1740]">Analysing your complaint...</h3>
+                <h3 className="text-lg font-medium text-[#142420]">Analysing your complaint...</h3>
                 <p className="text-gray-500 text-sm">Identifying appropriate department and category</p>
               </div>
             ) : (
               <div className="space-y-6">
                 <div className="flex items-center gap-3 border-b pb-4">
-                  <Bot className="w-8 h-8 text-[#1a2f8a]" />
+                  <Bot className="w-8 h-8 text-[#173B35]" />
                   <div>
-                    <h2 className="text-xl font-semibold text-[#0f1740]">AI Analysis Complete</h2>
+                    <h2 className="text-xl font-semibold text-[#142420]">AI Analysis Complete</h2>
                     <p className="text-sm text-gray-500">Confidence Score: <span className="text-green-600 font-semibold">{aiAnalysis?.confidence}%</span></p>
                   </div>
                 </div>
@@ -284,7 +284,7 @@ export default function NewGrievancePage() {
                       <Building className="w-5 h-5 text-gray-500 mt-0.5 shrink-0" />
                       <div>
                         <p className="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">Detected Department</p>
-                        <p className="font-semibold text-[#0f1740]">{aiAnalysis?.department}</p>
+                        <p className="font-semibold text-[#142420]">{aiAnalysis?.department}</p>
                       </div>
                     </div>
                   </Card>
@@ -294,7 +294,7 @@ export default function NewGrievancePage() {
                       <Tag className="w-5 h-5 text-gray-500 mt-0.5 shrink-0" />
                       <div>
                         <p className="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">Category</p>
-                        <p className="font-semibold text-[#0f1740]">{GRIEVANCE_CATEGORIES.find(c => c.id === aiAnalysis?.category)?.label || aiAnalysis?.category}</p>
+                        <p className="font-semibold text-[#142420]">{GRIEVANCE_CATEGORIES.find(c => c.id === aiAnalysis?.category)?.label || aiAnalysis?.category}</p>
                       </div>
                     </div>
                   </Card>
@@ -312,10 +312,10 @@ export default function NewGrievancePage() {
                     <p className="text-sm font-medium text-gray-700 mb-2">Suggested Official Portal</p>
                     <div className="flex items-center justify-between p-3 border rounded-lg bg-blue-50/50">
                       <div>
-                        <p className="font-semibold text-[#1a2f8a]">{aiAnalysis?.portal.name}</p>
+                        <p className="font-semibold text-[#173B35]">{aiAnalysis?.portal.name}</p>
                         <p className="text-xs text-gray-600">{aiAnalysis?.portal.description}</p>
                       </div>
-                      <a href={aiAnalysis?.portal.url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#1a2f8a] hover:underline flex items-center">
+                      <a href={aiAnalysis?.portal.url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#173B35] hover:underline flex items-center">
                         Visit <ExternalLink className="w-3 h-3 ml-1" />
                       </a>
                     </div>
@@ -331,7 +331,7 @@ export default function NewGrievancePage() {
                   <Button variant="outline" onClick={() => setCurrentStep(0)}>
                     <ArrowLeft className="w-4 h-4 mr-2" /> Back
                   </Button>
-                  <Button onClick={simulateDrafting} className="bg-[#1a2f8a]">
+                  <Button onClick={simulateDrafting} className="bg-[#173B35]">
                     Generate Draft Complaint <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
@@ -345,14 +345,14 @@ export default function NewGrievancePage() {
             {isDrafting ? (
               <div className="py-12 flex flex-col items-center justify-center space-y-4">
                 <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center animate-pulse">
-                  <Bot className="w-8 h-8 text-[#1a2f8a]" />
+                  <Bot className="w-8 h-8 text-[#173B35]" />
                 </div>
-                <h3 className="text-lg font-medium text-[#0f1740]">Generating formal complaint draft...</h3>
+                <h3 className="text-lg font-medium text-[#142420]">Generating formal complaint draft...</h3>
               </div>
             ) : (
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-xl font-semibold text-[#0f1740] mb-2">AI-Generated Formal Complaint</h2>
+                  <h2 className="text-xl font-semibold text-[#142420] mb-2">AI-Generated Formal Complaint</h2>
                   <p className="text-sm text-gray-600">Review and edit the drafted text before submission.</p>
                 </div>
 
@@ -386,7 +386,7 @@ export default function NewGrievancePage() {
                       value={draftText}
                       onChange={(e) => setDraftText(e.target.value)}
                       rows={12}
-                      className="w-full p-4 border border-[#1a2f8a] rounded-lg focus:ring-2 focus:ring-[#1a2f8a] text-sm"
+                      className="w-full p-4 border border-[#173B35] rounded-lg focus:ring-2 focus:ring-[#1a2f8a] text-sm"
                     />
                   ) : (
                     <div className="w-full p-4 border border-[#e2e8f0] rounded-lg bg-white text-sm whitespace-pre-wrap">
@@ -399,7 +399,7 @@ export default function NewGrievancePage() {
                   <Button variant="outline" onClick={() => setCurrentStep(1)}>
                     <ArrowLeft className="w-4 h-4 mr-2" /> Back
                   </Button>
-                  <Button onClick={() => setCurrentStep(3)} className="bg-[#1a2f8a]">
+                  <Button onClick={() => setCurrentStep(3)} className="bg-[#173B35]">
                     Continue to Review <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
@@ -410,7 +410,7 @@ export default function NewGrievancePage() {
 
         {currentStep === 3 && (
           <div className="space-y-6">
-            <h2 className="text-xl font-semibold text-[#0f1740]">Review Application</h2>
+            <h2 className="text-xl font-semibold text-[#142420]">Review Application</h2>
             
             <div className="grid gap-6 md:grid-cols-2">
               <div className="space-y-4">
@@ -486,7 +486,7 @@ export default function NewGrievancePage() {
               </Button>
               <Button 
                 onClick={() => setCurrentStep(4)} 
-                className={cn("bg-[#1a2f8a]", !reviewChecked && "opacity-50 cursor-not-allowed")}
+                className={cn("bg-[#173B35]", !reviewChecked && "opacity-50 cursor-not-allowed")}
                 disabled={!reviewChecked}
               >
                 Continue to Official Portal <ArrowRight className="w-4 h-4 ml-2" />
@@ -499,14 +499,14 @@ export default function NewGrievancePage() {
           <div className="text-center space-y-8 py-8">
             <div className="flex flex-col items-center">
               <CheckCircle2 className="w-16 h-16 text-teal-600 mb-4" />
-              <h2 className="text-2xl font-bold text-[#0f1740] mb-2">Your Complaint is Ready to Submit</h2>
+              <h2 className="text-2xl font-bold text-[#142420] mb-2">Your Complaint is Ready to Submit</h2>
               <p className="text-gray-600 max-w-lg mx-auto">
                 Your formal complaint has been prepared. Visit the official portal below to submit your grievance.
               </p>
             </div>
 
             <Card className="max-w-md mx-auto p-6 bg-blue-50/50 border-blue-100">
-              <h3 className="font-semibold text-lg text-[#1a2f8a] mb-1">{aiAnalysis?.portal.name || 'CPGRAMS'}</h3>
+              <h3 className="font-semibold text-lg text-[#173B35] mb-1">{aiAnalysis?.portal.name || 'CPGRAMS'}</h3>
               <p className="text-sm text-gray-600 mb-6">{aiAnalysis?.portal.description}</p>
               
               <div className="text-left bg-white p-4 rounded-lg border text-sm mb-6">
@@ -540,7 +540,7 @@ export default function NewGrievancePage() {
             <div className="pt-4">
               <button 
                 onClick={() => navigate(ROUTES.GRIEVANCES)}
-                className="text-sm text-[#1a2f8a] hover:underline"
+                className="text-sm text-[#173B35] hover:underline"
               >
                 Back to Grievances
               </button>

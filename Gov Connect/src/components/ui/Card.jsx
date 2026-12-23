@@ -1,10 +1,10 @@
 import React from 'react';
 import { cn } from '@/utils/cn';
 export const Card = React.forwardRef(({ className, children, hover = false, padding = 'md', onClick, ...props }, ref) => {
-    const baseStyles = 'bg-white rounded-xl border border-[#D6CCC2] shadow-sm';
+    const baseStyles = 'bg-white rounded-2xl border border-[#DFE6E1] shadow-2xs';
     const hoverStyles = hover
-        ? 'hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer'
-        : '';
+        ? 'hover:shadow-md hover:border-[#B2C6BC] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer'
+        : 'transition-all duration-200';
     const paddings = {
         none: 'p-0',
         sm: 'p-4',

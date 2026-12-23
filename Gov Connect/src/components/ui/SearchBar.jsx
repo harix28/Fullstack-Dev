@@ -10,11 +10,11 @@ export const SearchBar = React.forwardRef(({ className, value, onChange, onClear
         onChange?.(e.target.value);
     };
     return (<div className={cn('relative w-full', className)}>
-        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#7D6E63]">
+        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#687872]">
           <Search className="w-4 h-4"/>
         </div>
-        <input ref={ref} type="text" value={currentVal} onChange={handleChange} placeholder={placeholder} className="w-full rounded-xl border border-[#D6CCC2] bg-white py-2.5 pl-10 pr-10 text-sm text-[#2D231E] transition-colors duration-200 focus:outline-none focus:border-[#59463B] focus:ring-2 focus:ring-[#59463B]/20" {...props}/>
-        {value && onClear && (<button type="button" onClick={onClear} className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#7D6E63] hover:text-[#2D231E] focus:outline-none" aria-label="Clear search">
+        <input ref={ref} type="text" value={currentVal} onChange={handleChange} placeholder={placeholder} className="w-full rounded-xl border border-[#DFE6E1] bg-white py-2.5 pl-10 pr-10 text-sm text-[#1B2C28] transition-colors duration-200 focus:outline-none focus:border-[#173B35] focus:ring-2 focus:ring-[#173B35]/20" {...props}/>
+        {value && onClear && (<button type="button" onClick={onClear} className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#687872] hover:text-[#1B2C28] focus:outline-none" aria-label="Clear search">
             <X className="w-4 h-4"/>
           </button>)}
       </div>);

@@ -8,6 +8,7 @@ import { ToastProvider } from '@/components/ui/Toast';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 // Public pages
 import LandingPage from '@/pages/public/LandingPage';
+import DemoProfilePage from '@/pages/public/DemoProfilePage';
 import ServicesPage from '@/pages/public/ServicesPage';
 // Auth pages
 import LoginPage from '@/pages/auth/LoginPage';
@@ -57,6 +58,7 @@ function AppRoutes() {
     return (<Routes>
       {/* ── Public Single Landing Page (Consolidated intro, motive, services, about) ── */}
       <Route path="/" element={<LandingPage />}/>
+      <Route path="/demo-profile" element={<DemoProfilePage />}/>
       <Route path="/about" element={<Navigate to="/" replace/>}/>
       <Route path="/how-it-works" element={<Navigate to="/" replace/>}/>
       <Route path="/contact" element={<Navigate to="/" replace/>}/>

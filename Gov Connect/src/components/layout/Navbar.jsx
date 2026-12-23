@@ -57,6 +57,7 @@ export default function Navbar() {
 
           {/* Right Action Controls: Sign In, Register / Dashboard */}
           <div className="flex items-center gap-2.5 sm:gap-3">
+            <Link to="/demo-profile" className="rounded-lg px-2 py-2 text-xs font-bold text-[#59463B] hover:bg-[#EDEDE9]">Demo Profile</Link>
 
             {/* Authenticated Controls */}
             {isAuthenticated ? (<div className="flex items-center gap-2">
